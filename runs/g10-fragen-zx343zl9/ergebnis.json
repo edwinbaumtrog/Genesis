@@ -1,0 +1,93 @@
+{
+  "training_tables": [
+    354,
+    120
+  ],
+  "test_tables": [
+    118,
+    40
+  ],
+  "heldout_open": [
+    0.1730225988700565,
+    0.7388888888888889
+  ],
+  "curve": [
+    {
+      "step": 0,
+      "swapped": false,
+      "blue": 0,
+      "orange": 0,
+      "wins": 0,
+      "learned": 1.0,
+      "blind": 1.0,
+      "always": 0.8440442561205274,
+      "never": 1.0
+    },
+    {
+      "step": 100,
+      "swapped": false,
+      "blue": 29,
+      "orange": 1,
+      "wins": 28,
+      "learned": 0.8031124941148776,
+      "blind": 0.8732859580979285,
+      "always": 0.8440442561205274,
+      "never": 1.0
+    },
+    {
+      "step": 600,
+      "swapped": false,
+      "blue": 32,
+      "orange": 1,
+      "wins": 31,
+      "learned": 0.7825395774482109,
+      "blind": 0.868412341101695,
+      "always": 0.8440442561205274,
+      "never": 1.0
+    },
+    {
+      "step": 600,
+      "swapped": true,
+      "blue": 32,
+      "orange": 1,
+      "wins": 0,
+      "learned": 1.056631061676083,
+      "blind": 0.868412341101695,
+      "always": 0.8440442561205274,
+      "never": 1.0
+    },
+    {
+      "step": 700,
+      "swapped": true,
+      "blue": 0,
+      "orange": 17,
+      "wins": 17,
+      "learned": 0.8834201388888889,
+      "blind": 0.8635387241054614,
+      "always": 0.8440442561205274,
+      "never": 1.0
+    },
+    {
+      "step": 1200,
+      "swapped": true,
+      "blue": 0,
+      "orange": 32,
+      "wins": 32,
+      "learned": 0.7805555555555556,
+      "blind": 0.878159575094162,
+      "always": 0.8440442561205274,
+      "never": 1.0
+    }
+  ],
+  "seeds": 32,
+  "training_cost": [
+    [
+      0.800229166666671,
+      0.8653229166666725
+    ],
+    [
+      0.8293697916666709,
+      0.8752708333333387
+    ]
+  ]
+}

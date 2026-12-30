@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Genesis · Welche Frage lohnt sich?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153b39;background:#f4f4ed;font:16px/1.53 "Segoe UI",system-ui,sans-serif;--ink:#153b39;--green:#00695d;--grey:#526762;--gold:#ffbc5d;--line:#dce1db;--mint:#def2e9}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer;background:white;border:1px solid #c8d3cb;border-radius:12px;padding:10px 15px;font-size:14px;font-weight:600}button:hover:not(:disabled),select:hover{border-color:var(--green);box-shadow:0 2px 6px #07413710}button:disabled{opacity:.52;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ed9b37;outline-offset:3px}button.primary{background:#00695d;color:white;border-color:#00695d}button.primary:hover:not(:disabled){background:#005146}button.small{font-size:13px;border:0;background:transparent;color:var(--green);padding:6px 9px}a{color:inherit}p,h1,h2,h3{margin:0}p+p{margin-top:12px}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.046em;line-height:1.13;font-weight:640}h2{font-size:23px;line-height:1.22;letter-spacing:-.03em}h3{font-size:16px;line-height:1.4}.sub,small,footer{font-size:14px;color:var(--grey)}.sub{max-width:76ch}b,strong{font-weight:650}header,main,footer{width:min(1120px,93%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:23px 0 16px}.logo{display:flex;gap:10px;align-items:center;font-size:23px;font-weight:700;letter-spacing:-.04em}.logo small{font-weight:500;letter-spacing:0;font-size:12px;margin:6px 0 0 -3px}.mark{width:32px;height:32px}.offline{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--grey)}.offline:before{content:"";width:7px;height:7px;border-radius:50%;background:#00806b}
+nav,.tabs,.line,.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.line{justify-content:space-between}nav{gap:4px;padding-bottom:24px}nav button,.tabs button{background:transparent;border:0;padding:9px 14px;border-radius:22px;color:var(--grey)}[aria-pressed=true]{color:white;background:var(--ink)}section[hidden], [hidden]{display:none!important}.intro{margin:4px 0 21px}.intro p{margin-top:10px;max-width:780px}.spread{display:grid;grid-template-columns:1.06fr 1fr;gap:18px;align-items:start}.paper{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(17px,2.4vw,28px);min-width:0}.column{display:grid;gap:16px;min-width:0}.paper h2+p,.paper h3+p{margin-top:8px}.box{padding:15px 16px;border:1px solid var(--line);border-radius:14px;min-width:0}.hint{background:#e2eee7;border-radius:13px;padding:15px 18px;font-size:15px;line-height:1.5}.hint strong{display:block;font-size:16px;margin-bottom:3px}.ink{background:#102e2e;color:#f1faf3;border-color:#102e2e}.ink .sub,.ink small{color:#c0d5cf}.tone{background:#ffefd6;color:#774207}.error{background:#ffe5de;color:#8f2f1e}.lab{position:relative;background:linear-gradient(130deg,#194741,#102b2e);padding:8px;border-radius:16px;overflow:hidden}.lab svg{display:block;width:100%;margin:auto;max-height:228px}.switches{display:flex;gap:10px}.switches button{flex:1;display:flex;align-items:center;gap:9px;justify-content:center;min-height:53px;padding:10px 6px}.switches button[aria-pressed=true]{background:#e2f5eb;color:var(--ink);border-color:#67a397}.switches b{font-size:18px}.knob{height:24px;min-width:40px;background:#a1ada9;border-radius:24px;display:inline-flex;align-items:center;padding:3px}.knob:before{content:"";background:white;display:block;width:18px;height:18px;border-radius:50%;box-shadow:0 1px 3px #12281c30}[aria-pressed=true] .knob{background:#007968;justify-content:flex-end}.actions{gap:8px}.actions button.primary{flex:1}.tag{font-size:12px;font-weight:600;display:inline-flex;align-items:center;padding:5px 10px;border-radius:20px;background:#e6eeea;color:var(--ink)}.large{font-size:32px;font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:-.04em;line-height:1.12}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row+.row{margin-top:9px}.summary{display:flex;gap:15px;align-items:center;flex-wrap:wrap}.bits{display:inline-flex;gap:5px;flex-wrap:wrap}.bit{display:inline-grid;place-items:center;min-width:49px;min-height:37px;padding:4px 9px;background:#edf0ee;color:#52635d;border-radius:8px;font-size:14px;font-weight:600}.bit.y{background:#dbf3e8;color:#006653}.bit.n{background:#eee9de;color:#655136}.rule{margin-top:13px;display:flex;flex-direction:column;gap:9px}.log{border-top:1px solid var(--line);margin-top:5px;padding-top:12px}.entry{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid #e8ede7;font-size:14px}.entry:last-child{border-bottom:0}.good{color:#00695d}.chip{font-weight:650}.borderless{border:0}.track{overflow:hidden;height:10px;background:#e9edeb;border-radius:6px}.fill{height:100%;background:#517687;border-radius:6px}.bars{display:grid;gap:14px}.group{display:grid;gap:5px}.bar-title{font-size:15px;display:flex;gap:10px;align-items:center;justify-content:space-between}.number{font-variant-numeric:tabular-nums;white-space:nowrap}details{font-size:14px;margin-top:12px}summary{cursor:pointer;font-weight:600;color:var(--green)}details p{padding:8px 0}main{min-height:60vh}footer{margin:25px auto 0;padding:17px 0 30px;border-top:1px solid #d5dad3}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid var(--line);padding:9px 10px}td:first-child,th:first-child{text-align:left;padding-left:1px}th{font-size:13px;color:var(--grey);font-weight:600}.chosen{border:2px solid #408272;background:#f1faf4}.tiles{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr))}.tiles .box{display:grid;gap:8px}.splitbar{display:flex;height:12px;background:#d8dfdf;border-radius:10px;overflow:hidden}.splitbar i{display:block;background:#00836f}.ink .splitbar{background:#44635f}.ink .splitbar i{background:#ffbb69}input[type=range]{width:100%;cursor:pointer;accent-color:var(--green)}code{font:14px Consolas,monospace;overflow-wrap:anywhere;white-space:normal}.history{font-size:14px;max-height:254px;overflow-y:auto}.history .entry{justify-content:start}.nowrap{white-space:nowrap}.muted{color:var(--grey)}.thumb{font-weight:600;color:#f4bf72}button.secondary{color:var(--green)}.tight{gap:9px}.light{background:#edf1ec;padding:14px;border-radius:12px}.darkvalue{color:#ffcb86}.track-label{font-size:13px;color:var(--grey);margin-top:4px}select{max-width:100%}.more{margin-top:17px}.hint p{margin:5px 0}
+@media(max-width:800px){.spread,.tiles{grid-template-columns:1fr}.tiles .box{gap:5px}.paper{padding:18px}.intro{margin-top:0}.offline{font-size:12px}.lab svg{max-height:200px}nav{padding-bottom:18px}.tiles{gap:9px}h2{font-size:21px}}
+@media(max-width:520px){header{padding-top:16px}.row{gap:8px;flex-wrap:wrap}nav{display:grid;grid-template-columns:1fr 1fr;gap:4px}nav button{padding:9px 6px;font-size:14px}.offline{font-size:11px}.actions button{flex:auto;min-width:0}.actions button.primary{flex:auto}.paper{padding:14px;border-radius:16px}.bit{min-width:42px;font-size:13px}.lab{padding:5px}.switches button{font-size:13px}.tabs button{padding:8px 11px}.intro p{font-size:15px}.line{gap:7px}.box{padding:12px}.spread{gap:12px}.entry{gap:7px}}
+</style></head>
+<body>
+<header><div class="logo"><svg class="mark" viewBox="0 0 36 36" aria-hidden="true">
+<rect width="36" height="36" rx="11" fill="#133e3c"/><path d="M8 25V12l10-5 10 5v12l-10 5-10-4Z" fill="none" stroke="#abdacc" stroke-width="1.5"/><path d="M9 13l9 5 10-5M18 18v10" fill="none" stroke="#abdacc" stroke-width="1.5"/><circle cx="18" cy="18" r="3.3" fill="#ffbf70"/></svg>Genesis <small>0.6</small></div><div class="offline">Schalterlabor · Offline</div></header>
+<nav aria-label="Versuche">
+<button id="tab-door" aria-pressed="true">Tür testen</button>
+<button id="tab-repair" aria-pressed="false">Vergessen</button>
+<button id="tab-inquire" aria-pressed="false">Fragen wählen</button>
+<button id="tab-results" aria-pressed="false">Ergebnisse</button>
+</nav>
+<main>
+<noscript>Bitte JavaScript lokal im Browser aktivieren. Die Rohdaten stehen auch im ZIP unter runs/g7-regeln-….</noscript>
+<section id="door">
+<div class="intro"><h1>Reicht es, A einzuschalten?</h1>
+<p>Die Tür war zu. Dann wurde A eingeschaltet und die Tür ging auf. Ist B wirklich egal? Finde mit Genesis heraus, welcher Versuch das klärt.</p></div>
+<div class="spread">
+<div class="paper column">
+<div class="line"><h2>Dein Versuch</h2><button class="small" id="restart">Neu beginnen ↺</button></div>
+<div class="lab">
+<svg viewBox="0 0 450 222" role="img" aria-labelledby="picture"><title id="picture">Schalter A und B und die zu prüfende Tür</title>
+<defs><pattern id="grid" width="23" height="23" patternUnits="userSpaceOnUse"><path d="M23 0H0V23" fill="none" stroke="#67938d" opacity=".18"/></pattern>
+<linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#64817a"/><stop offset="1" stop-color="#365854"/></linearGradient></defs>
+<rect width="450" height="222" fill="url(#grid)" rx="12"/>
+<path d="M7 187H443" stroke="#94b7a9" opacity=".35"/>
+<path d="M114 94H204Q218 94 218 81V57H280M114 149H231Q246 149 246 135V117H280" fill="none" stroke="#80a89a" stroke-width="3" stroke-linejoin="round"/>
+<rect x="34" y="46" width="139" height="132" rx="13" fill="#112d2b" stroke="#497068"/>
+<g fill="#e1f3eb" font-size="18" font-weight="600" text-anchor="middle">
+<text x="58" y="100">A</text><text x="58" y="155">B</text></g>
+<g stroke="#486966" stroke-width="1.5" fill="#071d1c"><rect x="79" y="79" width="62" height="29" rx="15"/><rect x="79" y="134" width="62" height="29" rx="15"/></g>
+<g fill="#a5cbc2"><circle cx="155" cy="94" r="4" id="led0"/><circle cx="155" cy="149" r="4" id="led1"/></g>
+<circle id="knob0" cx="126" cy="93.5" r="11" fill="#fabc62"/><circle id="knob1" cx="126" cy="148.5" r="11" fill="#fabc62"/>
+<path d="M277 187V24h114v163" fill="#0b2426" stroke="url(#frame)" stroke-width="9"/>
+<rect x="282" y="29" width="104" height="158" fill="#99e0bd" id="glow"/>
+<path id="leaf" d="M282 29H386V187H282Z" fill="#355b57" stroke="#81a59a"/>
+<circle id="handle" cx="369" cy="108" r="5" fill="#cae1d8"/>
+<rect x="307" y="65" width="53" height="28" rx="6" fill="#163a37"/>
+<text id="resultDoor" x="333.5" y="85" fill="#ffcc80" font-size="17" font-weight="600" text-anchor="middle">?</text>
+<text x="103" y="33" fill="#c5dfd3" text-anchor="middle" font-size="12" letter-spacing="2">SCHALTER</text>
+<text x="333" y="209" fill="#c5dfd3" text-anchor="middle" font-size="13" id="outcome">Noch nicht getestet</text>
+</svg></div>
+<div class="switches"><button id="s0" aria-pressed="true"><b>A</b><span class="knob"></span><span id="v0">An</span></button><button id="s1" aria-pressed="true"><b>B</b><span class="knob"></span><span id="v1">An</span></button></div>
+<div class="actions"><button id="probe" class="primary">Tür prüfen</button><button id="suggest" class="secondary">Genesis wählt</button></div>
+<div id="probeInfo" class="sub" aria-live="polite"></div>
+<div class="log"><h3>Bisher beobachtet</h3><div id="observations"></div></div>
+</div>
+<div class="column">
+<div class="paper column"><div class="line"><h2>Was Genesis noch für möglich hält</h2><span class="tag" id="ruleCount"></span></div>
+<div id="hypotheses" class="column tight"></div>
+<div class="hint" id="insight" aria-live="polite"></div>
+<div class="line"><button class="small" id="startEmpty">Ohne Beobachtungen starten</button><button class="small" id="xor">Andere Tür testen</button></div></div>
+<div class="paper column tight" id="planBox" hidden><h2>Vom Ziel zum nächsten Schritt</h2>
+<p class="sub">Bringe die Schalter in eine passende Stellung. Genesis prüft seinen Plan an der Tür. Währenddessen lernt es nicht weiter.</p>
+<div id="todo"></div><button id="doPlan" class="primary">Nächsten Schritt ausführen</button><div id="donePlan" aria-live="polite"></div></div>
+<details class="paper"><summary>Woher kommen die Regeln?</summary>
+<p>Je Schalter haben wir drei Möglichkeiten vorgegeben: an, aus, egal. Für eine offene Tür müssen alle verlangten Bedingungen gleichzeitig stimmen. Genesis startet mit 3 × 3 = 9 Kombinationen und streicht durch Beobachtung die unpassenden. Es erfindet die Sprache nicht.</p>
+<p>Hier stellst du jeweils komplett ein, bevor du fragst. Beim Planen zählt jedes einzelne Umlegen. „Andere Tür testen“ spielt dieselben ersten Beobachtungen mit einer anderen Tür durch. Dort lohnt es sich, die letzte ungetestete Stellung zu prüfen, selbst wenn schon eine einzige Regel übrig ist.</p></details>
+</div>
+</div></section>
+<section id="repair" hidden>
+<div class="intro"><h1>Was passiert, wenn eine Bedingung fehlt?</h1>
+<p>Eine Tür mit vier Schaltern. Wir löschen gezielt einen Teil der erlernten Regel und alle alten Versuchsbeispiele. Genesis bekommt weder den gelöschten Wert noch dessen Position mitgeteilt.</p></div>
+<div class="spread">
+<div class="paper column">
+<div class="line"><h2>Gedächtnisprobe</h2><button class="small" id="memReset">Von vorn ↺</button></div>
+<div id="memoryRule" class="column"></div>
+<div class="hint" id="memExplanation" aria-live="polite"></div>
+<div class="actions"><button id="memBack">Zurück</button><button class="primary" id="memNext">Bedingung löschen</button></div>
+</div>
+<div class="paper column"><h2>Was wurde wirklich ausprobiert?</h2>
+<p class="sub" id="memCaption"></p><div id="memLog"></div><div class="light" id="memSummary"></div></div>
+</div></section>
+<section id="inquire" hidden>
+<div class="intro"><h1>Wo lohnt sich die nächste Frage?</h1>
+<p>Ein Durchlauf mit drei Türen. Genesis darf nur eine Frage auf einmal stellen. Es bevorzugt die Frage, bei der sich die möglichen Erklärungen am gleichmäßigsten auf „offen“ und „zu“ verteilen.</p></div>
+<div class="paper column">
+<div class="line"><h2 id="which"></h2><span class="tag" id="clock"></span></div>
+<div id="rooms" class="tiles"></div>
+<div class="hint" id="motive" aria-live="polite"></div>
+<input aria-label="Versuch im Protokoll" type="range" min="0" max="27" value="0" step="1" id="progress">
+<div class="actions"><button id="rewind">Anfang</button><button id="back">Zurück</button><button id="forward" class="primary">Versuch zeigen</button><button id="finish">Zum Ende</button></div></div>
+<div class="spread more">
+<div class="paper"><h2>Letzte Beobachtungen</h2><div id="diary" class="history"></div></div>
+<div class="paper"><h2>Was wählt Genesis selbst?</h2>
+<p>Die Räume, möglichen Schalterstellungen und das Ziel geben wir vor. Genesis berechnet aus dem, was es schon gesehen hat, wo es den nächsten Versuch macht. Die Aufteilung zählt mögliche Regeln, keine gemessenen Treffer.</p>
+<p>Bei Gleichstand nimmt es den bisher weniger untersuchten Raum, dann die Listenreihenfolge. Die Strategie ist programmiert, kein eigener Wunsch. Eine ausgeglichene Aufteilung ist auch nicht immer der schnellste Weg.</p>
+<p class="sub" id="journeyInfo"></p>
+</div></div></section>
+<section id="results" hidden>
+<div class="intro"><h1>Wie viele Fragen braucht Genesis?</h1>
+<p>Ein Versuch bedeutet: eine Schalterstellung einstellen und die Tür prüfen. Gezählt wird, bis nur eine Erklärung übrig ist. Weniger ist besser. Die Balken zeigen keine Trefferquoten.</p></div>
+<div class="line" style="margin-bottom:16px"><div class="tabs" role="group" aria-label="Zahl der Schalter">
+<button id="n2" aria-pressed="false">2 Schalter</button><button id="n4" aria-pressed="false">4 Schalter</button><button id="n6" aria-pressed="true">6 Schalter</button></div><small id="pairs"></small></div>
+<div class="spread"><div class="column">
+<div class="paper column"><h2>Eine unbekannte Regel finden</h2><div id="queryBars" class="bars"></div>
+<div id="queryNote" class="hint"></div><div class="sub" id="limits"></div>
+<details><summary>Was genau vergleicht der Versuch?</summary>
+<p>Alle zulässigen Regeln, jeweils vier zufällige Reihenfolgen der Belegungen. Pro Regel und Reihenfolge erhalten drei Strategien dieselbe verborgene Tür und dieselbe Priorität bei Gleichstand. Es gibt kein kostenloses Öffnungsbeispiel.</p><p>Zufall probiert ungetestete Stellungen. Die zweite Strategie überspringt zusätzlich alles, wo sich alle Regeln einig sind. Die dritte sucht unter den übrigen Tests die ausgeglichenste Aufteilung. Wir messen Fragen an die Tür, nicht Laufzeit. Den Rechenaufwand für die Auswahl bezahlen wir nicht in dieser Kennzahl.</p></details>
+</div>
+<div class="paper column"><h2>Eine gelöschte Bedingung reparieren</h2><div id="restoreBars" class="bars"></div>
+<div class="sub" id="restoreNote"></div><div class="light" id="restoreDetail"></div>
+<p class="sub">Es wurde genau eine Bedingung entfernt. Die übrigen sind garantiert richtig. Der zweite Lerner erhält dieselben neuen Beobachtungen, kennt aber keine einzige alte Bedingung mehr. Alle immer offenen Türen entfallen hier.</p></div></div>
+<div class="column">
+<div class="paper column"><h2>Wann lohnt sich die Auswahl?</h2>
+<p class="sub">Jede Zeile fasst Türen mit gleich vielen notwendigen Bedingungen zusammen. In der Zeile „0“ ist die Tür immer offen.</p>
+<div class="scroll"><table><thead><tr><th>Bedingungen</th><th>Zufall</th><th>Offene Fragen</th><th>Gezielt</th></tr></thead><tbody id="bySize"></tbody></table></div>
+<div class="hint tone" id="exception"></div>
+</div>
+<div class="paper column"><h2>Eine Regel ist noch kein Beweis</h2><p id="holdout"></p>
+<p>Wir haben die möglichen Schalterbedingungen vorgegeben. Wenn die Tür auf eine andere Art reagiert, kann selbst die letzte Erklärung falsch sein. Probier das mit zwei Schaltern aus.</p>
+<button id="challenge">Gegenbeispiel prüfen</button></div></div></div>
+</section>
+</main><footer>Genesis 0.6 · G7 · Lokale Simulation ohne Internet. Die Auswertung nutzt die Python-Messungen. Der Browser speichert keine Änderungen. Das Lichtpunkt-Netz aus 0.5 wird hier nicht verändert.</footer>
+<script>
+"use strict";
+const DATA=/*MODEL*/;
+/*ENGINE*/
+</script>
+</body></html>

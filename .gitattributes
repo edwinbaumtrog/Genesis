@@ -1,0 +1,7 @@
+# Experiment plans record byte-level digests. Preserve the reference files.
+* -text
+*.py text eol=lf
+*.md text eol=lf
+*.cmd -text
+*.json -text
+*.html -text

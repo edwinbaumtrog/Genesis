@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis 0.9 · Wann lohnt sich eine Frage?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ee;color:#153a34;font:16px/1.53 system-ui,sans-serif}
+main{width:min(950px,93%);margin:0 auto 54px}header,.row,.keys,.switches{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #c9d4ca;padding:25px 0 16px}header strong{letter-spacing:.14em}
+h1{font:normal clamp(2.15rem,5vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:28px 0 14px}h2{font-size:1.28rem;margin:0 0 8px;line-height:1.28}
+p{margin:8px 0 16px;max-width:780px}small,.small{color:#4b675f;font-size:.89rem}
+button,select{cursor:pointer;font:inherit;color:inherit;background:#fffefa;border:1px solid #bccbc1;padding:10px 14px;border-radius:10px;font-weight:600;max-width:100%}
+button:focus-visible,select:focus-visible{outline:3px solid #df9333;outline-offset:3px}button:hover{border-color:#116150}
+button:disabled{opacity:.42;cursor:default}.panel{background:#fffefa;border-radius:18px;border:1px solid #cdd7cf;overflow:hidden}
+.switches{gap:6px;flex-wrap:wrap;margin:18px 0 13px}.switches button{flex:1;padding:9px;font-size:.9rem}
+.switches button[aria-pressed=true]{background:#126353;color:#fff;border-color:#126353}
+.split{display:grid;grid-template-columns:45% 1fr}.scene{color:#fffefa;background:#163f38;padding:24px;display:grid;gap:16px;align-content:center}
+.scene small{color:#c3dfd1}.sign{display:flex;align-items:center;gap:12px;justify-content:space-between;border-top:1px solid #45726b;padding-top:12px}
+.dot{display:inline-block;border-radius:50%;width:14px;height:14px;background:#82c3ff;vertical-align:middle;margin-right:6px}.amber{background:#ffbb69}
+.unit{display:grid;gap:2px}.state{font-size:1.13rem}#environment{font-weight:550;font-size:1.06rem}
+.detail{padding:24px;display:grid;align-content:start;gap:12px}.detail p,.scene p{margin:0}
+#explain{min-height:76px}.keys{gap:8px;justify-content:start}#next{background:#126353;color:#fff;border-color:#126353}
+.big{font:normal 2.45rem/1.1 Georgia,serif;letter-spacing:-.03em}.highlight{background:#ecf3e8;padding:14px;border-radius:12px}
+section{padding:22px 0 8px;border-top:1px solid #c6d3c7;margin-top:24px}
+.line{display:grid;grid-template-columns:117px 1fr 72px;gap:14px;align-items:center;margin:12px 0}.rail{background:#e2e8de;height:17px;border-radius:5px}
+.bar{height:100%;border-radius:5px;background:#83a49b}.pick .bar{background:#096657}.pick{font-weight:700}
+.num{font-variant-numeric:tabular-nums;text-align:right}.equation{display:grid;gap:9px;padding:20px;margin-top:12px}
+.equation button{font-weight:600}.equation .row{justify-content:start}.eq{font-variant-numeric:tabular-nums;font-weight:650;font-size:1.03rem;overflow-wrap:anywhere}
+#outcome{padding:12px 15px;border-left:3px solid #126353;background:#edf3e9}.legend{margin-top:13px;font-size:.9rem;color:#48675d}
+@media(max-width:680px){.split{grid-template-columns:1fr}.scene,.detail{padding:18px;gap:13px}.switches{display:grid;grid-template-columns:repeat(2,1fr)}.line{grid-template-columns:102px 1fr 59px;gap:8px;font-size:.89rem}.equation .row{gap:8px}.equation button{flex:1;font-size:.92rem}header{padding-top:16px}h1{margin-top:16px}#explain{min-height:0}}
+</style></head>
+<body><main>
+<header><strong>GENESIS</strong><small>0.9 &nbsp; / &nbsp; Lokales Lernlabor</small></header>
+<h1>Wann lohnt sich eine Frage?</h1>
+<p>Genesis steht vor einer Tür. Es kennt einen Schalter, der sie sicher öffnet. Den umzulegen kostet <b>1 Punkt</b>. Erst nachsehen, ob die Tür schon offen ist, kostet <b>0,30 Punkte</b>. Was lohnt sich?</p>
+<div class="row"><label for="seed"><b>Ein Lernlauf</b></label><select id="seed"></select></div>
+<div class="switches" id="stages"></div>
+<div class="panel split">
+<div class="scene">
+<small id="phase"></small><div id="environment"></div>
+<div class="sign"><div class="unit"><b><span class="dot"></span>Blau</b><small id="wb"></small></div><b class="state" id="blue"></b></div>
+<div class="sign"><div class="unit"><b><span class="dot amber"></span>Orange</b><small id="wo"></small></div><b class="state" id="orange"></b></div>
+<small>Genesis sieht die Farbe, aber nicht die versteckte Regel. Ist der gelernte Wert größer als null, prüft es zuerst.</small>
+</div>
+<div class="detail" aria-live="polite">
+<h2 id="heading"></h2><p id="explain"></p>
+<div class="highlight"><small>Mittlere Testkosten · alle 32 Läufe</small><div class="big" id="metric"></div><div id="comp"></div></div>
+<div class="keys"><button id="prev">Zurück</button><button id="next">Weiter</button></div>
+</div></div>
+<p class="legend">Beide Felder zeigen verschiedene Dinge: links die zwei gespeicherten Werte eines ausgewählten Laufs, rechts die Kosten über alle 32 Läufe. In der Prüfung lernt Genesis nicht weiter. Weniger Punkte sind besser.</p>
+<section><h2>Ändere selbst eine Erfahrung</h2>
+<p>Das ist eine separate Übung. Für Blau starten wir bei null. Du entscheidest, welche Antwort auf einen Test kommt. Der originale Versuch bleibt unverändert.</p>
+<div class="panel equation"><div class="row"><button id="positive">Tür war offen</button><button id="negative">Tür war zu</button><button id="reset">Zurücksetzen</button></div>
+<div class="eq" id="formula"></div><div id="outcome" aria-live="polite"></div><small>Bei jedem Test korrigiert Genesis 5 % der Differenz zwischen Erwartung und Erfahrung. Im Training wird in 10 % der Fälle ein Test erzwungen. So kann es auch eine schlechte Einschätzung revidieren.</small></div>
+</section>
+<section><h2>Was bringen mehrere CPU-Kerne?</h2>
+<p>Die Türversuche aus 0.8 lassen sich auf mehrere Prozesse verteilen. Pro Messlauf gab es 60.136 Aufgaben. Die fünf Ergebnisdateien waren jedes Mal bytegenau gleich.</p>
+<div id="bars"></div>
+<p class="small">Je zwei vollständige Läufe pro Einstellung. Zeiten einschließlich Prozessstart und Schreiben der Ergebnisse, ohne nachträglichen Abgleich. Der farbige Balken zeigt die Automatik auf dem getesteten Rechner. Bei den kurzen Lernläufen oben kann der Prozessstart mehr Zeit kosten, als er spart.</p></section>
+<section><h2>Was wir vorgegeben haben</h2><p>Die Kosten, die beiden Farben, zwei mögliche Entscheidungen und die Lernregel sind programmiert. Welcher Farbe Genesis einen Vorteil zuschreibt, hängt von den Erfahrungen ab. Das ist eine kleine Entscheidungshilfe mit zwei Zahlen, kein Nachweis für allgemeines Verständnis.</p>
+<p class="small">32 getrennte Lernläufe mit je 1.200 Erfahrungen. Die Prüfung umfasst 158 zurückgehaltene Türregeln derselben Familie. Die Welten sind absichtlich deutlich verschieden. Diese Datei zeigt gespeicherte Messdaten, keine Live-Auslastung. Sie braucht weder Internet noch externe Bibliotheken.</p></section>
+</main>
+<script>
+"use strict";
+const data={"cpu":[[1,15.344285500000002],[4,5.862674],[8,4.398512500000001],[12,4.125692],[16,4.01084]],"curve":[{"step":0,"swapped":false,"blue":0,"orange":0,"wins":0,"learned":1.0,"blind":1.0,"always":0.8440442561205274,"never":1.0},{"step":100,"swapped":false,"blue":29,"orange":1,"wins":28,"learned":0.8031124941148776,"blind":0.8732859580979285,"always":0.8440442561205274,"never":1.0},{"step":600,"swapped":false,"blue":32,"orange":1,"wins":31,"learned":0.7825395774482109,"blind":0.868412341101695,"always":0.8440442561205274,"never":1.0},{"step":600,"swapped":true,"blue":32,"orange":1,"wins":0,"learned":1.056631061676083,"blind":0.868412341101695,"always":0.8440442561205274,"never":1.0},{"step":700,"swapped":true,"blue":0,"orange":17,"wins":17,"learned":0.8834201388888889,"blind":0.8635387241054614,"always":0.8440442561205274,"never":1.0},{"step":1200,"swapped":true,"blue":0,"orange":32,"wins":32,"learned":0.7805555555555556,"blind":0.878159575094162,"always":0.8440442561205274,"never":1.0}],"weights":[[[0.0,0.0],[0.47573283953672385,-0.051809764296875005],[0.39506770967663135,-0.21323032034487563],[-0.009399501943930647,-0.16756880432763185],[-0.026986928850909864,0.42011979633445157]],[[0.0,0.0],[0.32860224040429475,-0.015],[0.4618434419713651,-0.10032930296626699],[-0.04720646321687219,0.354397584062876],[-0.1957767353746569,0.4533481057403836]],[[0.0,0.0],[0.4059127701791365,-0.051809764296875005],[0.45988951548192303,-0.0648890882055309],[-0.025717426204390145,0.41411971218777144],[-0.19369103381403538,0.3903186056542067]],[[0.0,0.0],[0.3947320784023893,-0.021943218323893076],[0.33768637198095525,-0.06829587308593627],[-0.004383289146196952,-0.013775540477701867],[-0.0886706310542052,0.4810490957094682]],[[0.0,0.0],[0.2772661579747702,-0.03434743281250001],[0.39409413830217255,-0.11581902309840451],[-0.015727672104653853,0.2197336265508062],[-0.20128510439184896,0.42426064270183644]],[[0.0,0.0],[0.4719583147161208,-0.05097387061328125],[0.36475595604976063,-0.057386032433272775],[-0.019104450015614036,0.19917620505096484],[-0.1608159577758395,0.3694308266111256]],[[0.0,0.0],[0.0,-0.03151081770761719],[0.5442736142449156,-0.19335194387811022],[-0.012466987594283307,-0.034127454651451526],[-0.16149980748591514,0.4644391861950844]],[[0.0,0.0],[-0.015,-0.05847761432620889],[0.42265326494181343,-0.11794792898078177],[-0.0033063044719943563,-0.15171745032940287],[-0.1473162526429934,0.364434051438825]],[[0.0,0.0],[0.43214697514718625,-0.04374144774225586],[0.5333760222885284,-0.12207136422190068],[-0.0008499815519951194,-0.10995101410476449],[-0.17185878071103955,0.4173486057127622]],[[0.0,0.0],[0.3590471554491973,0.005768973898233384],[0.3618052518221999,-0.05702782187518651],[-0.009145146747079645,0.41130628516977447],[-0.08592193737719499,0.350299648354824]],[[0.0,0.0],[0.2887325608005437,-0.055648125],[0.4266058302882537,-0.1965602227045008],[-0.000882763893848601,-0.09904508311492141],[-0.09403197725900918,0.4115461929898714]],[[0.0,0.0],[0.4300770415980995,-0.012779375],[0.5584262490825825,-0.14318756423958942],[-0.012620184994806499,0.37401401443091387],[-0.08555255520320046,0.38492470086504293]],[[0.0,0.0],[0.41984183323985114,-0.055648125],[0.39428421568970046,-0.15074245429904684],[-0.02435209206076951,-0.008288293858567362],[-0.12691661254280326,0.5357436548547412]],[[0.0,0.0],[0.2506826254726546,-0.0387471203125],[0.5182708209910537,-0.08178078153290652],[-0.021363970796324676,-0.04269174245626119],[-0.11758824532384457,0.45509201940298927]],[[0.0,0.0],[0.3071986774162198,-0.0427875],[0.4803934304200142,-0.08435336641022564],[-0.008947180256151202,0.43925057750609336],[-0.10396482101921029,0.38223297460966477]],[[0.0,0.0],[0.37411385337714903,-0.003451415319433472],[0.4232428699706885,-0.0621560281897295],[-0.04940498803748203,-0.020835868513925326],[-0.2106268406823453,0.532382846277105]],[[0.0,0.0],[0.092851501328125,-0.0387471203125],[0.5366629092878584,-0.0566528524753901],[-0.02386859428515884,0.2828547557096293],[-0.1404607100692734,0.39551376639946934]],[[0.0,0.0],[0.5196379068911553,-0.0392537177466797],[0.42716546049422416,0.011141609222371045],[-0.015631046822112898,0.4564946087649015],[-0.1473076866150671,0.3733222415944243]],[[0.0,0.0],[-0.0427875,-0.029249999999999998],[0.41197537839851184,-0.07026240713153172],[-0.05971507920753308,0.4681486269676354],[-0.17013290036385903,0.4143881656401032]],[[0.0,0.0],[0.29935666799402466,-0.0427875],[0.42705044451366725,-0.0792229011299984],[-0.04508420377480049,-0.0032486682698235556],[-0.11153492729840608,0.3967089158950392]],[[0.0,0.0],[0.4506611479937497,-0.022716376153780825],[0.28493613799878625,-0.09916506582549423],[-0.000887158673425998,-0.05920681253421951],[-0.06995189832758031,0.3940264976839493]],[[0.0,0.0],[0.29597259683331784,-0.00792303962770756],[0.5261392196731247,-0.15069299910316516],[-0.0004901863695627694,-0.12198791010607624],[-0.022415750536534697,0.3429116204904394]],[[0.0,0.0],[0.4186642387581355,-0.012746717154049484],[0.45097226464809004,-0.0423768049202079],[-0.05014492360185603,-0.0423768049202079],[-0.1439937145344314,0.37194085095924223]],[[0.0,0.0],[0.424526650623788,-0.0427875],[0.4878969600213542,-0.08863625806261419],[-0.01028614781400403,0.3414785237047908],[-0.0876236358268343,0.47482689420421]],[[0.0,0.0],[0.29557677929889026,-0.005648125000000004],[0.54120371045744,-0.1504610777340453],[-0.04808022733335195,-0.07666406652222708],[-0.039831996653791994,0.1921472108565691]],[[0.0,0.0],[0.37012701875817566,-0.055648125],[0.41025805182630715,-0.06693856773190629],[-0.016059042030254628,0.33097463304487573],[-0.1652287965395764,0.39726726225884296]],[[0.0,0.0],[0.2920446603866823,-0.1094519690873859],[0.3167372897548299,-0.10651880577237935],[-0.038183051298495405,0.3322820457289674],[-0.058971738008630065,0.4286955414644973]],[[0.0,0.0],[0.28163356728160244,-0.003619158255783645],[0.44185402114935124,-0.11362044860026345],[-0.027581682056112146,0.36793835277033293],[-0.10307939510782252,0.40433635746083485]],[[0.0,0.0],[0.058752879687499995,-0.029249999999999998],[0.5248751217002942,-0.04349604225106526],[-0.005167234527410469,0.4734333456859425],[-0.09804781002767318,0.3272765403605739]],[[0.0,0.0],[0.3437117154717171,-0.062284823738281245],[0.4320760955820944,-0.160393724358516],[-0.005116701948316062,0.2522120613350985],[-0.09706348885406595,0.4357334055029399]],[[0.0,0.0],[0.4306017047741695,-0.022403860424581548],[0.37788793556078665,-0.14908393850834734],[-0.008754528617676864,-0.021666044274551183],[-0.16188737566970196,0.3727465195333025]],[[0.0,0.0],[0.15511787826418696,-0.06786571875],[0.4205635813689346,-0.1693780152674696],[-0.03250799031221709,0.1080136142171905],[-0.14079217188157991,0.3937744750942773]]]};
+const get=k=>document.getElementById(k);
+const f=(v,n=3)=>v.toFixed(n).replace(".",",");
+const text=(key,msg)=>get(key).textContent=msg;
+const labels=["Start","100","600","Tausch","700","1.200"];
+const slots=[0,1,2,2,3,4];
+const heads=["Noch keine Erfahrungen","Nach 100 Begegnungen","Vor dem Tausch","Die Welt wechselt","100 Erfahrungen später","Am Ende des Versuchs"];
+const notes=["Beide Werte sind null. Ohne Erfahrung legt Genesis direkt um. Es weiß noch nicht, dass die Farben etwas verraten.","Nach einem Test speichert Genesis, ob sich die Frage gelohnt hat. Die Antwort beeinflusst künftige Entscheidungen bei derselben Farbe.","In 31 von 32 Läufen fragt Genesis nur bei Blau. Klicke auf „Tausch“.","Die beiden Zahlen sind exakt dieselben wie zuvor. Aber die Türen haben die Bedeutung der Farben getauscht. Genesis bezahlt jetzt für seine alte Erfahrung.","Erst 17 von 32 Läufen fragen nur bei Orange. Ein alter Wert ändert sich erst, wenn Genesis wieder einen Test bezahlt.","Jetzt fragen alle 32 Lerner nur bei Orange. Die neue Zuordnung ist gelernt. Ob die frühere nach einer Rückkehr sofort wieder verfügbar wäre, ist hier nicht getestet."];
+let pos=2,value=0;
+get("seed").innerHTML=data.weights.map((_,i)=>'<option value="'+i+'">Lauf '+(i+1)+' von 32</option>').join("");
+get("seed").value="0";
+get("stages").innerHTML=labels.map((l,i)=>'<button id="s'+i+'">'+l+'</button>').join("");
+function show(i){
+ pos=i;const r=data.curve[i],w=data.weights[Number(get("seed").value)][slots[i]];
+ text("phase",r.swapped?"NACH DEM TAUSCH":"VOR DEM TAUSCH");
+ text("environment",r.swapped?"Orange ist jetzt häufiger offen.":"Blau ist häufiger offen.");
+ for(const [j,color] of ["blue","orange"].entries()){
+  text(j?"wo":"wb","Wert: "+f(w[j],4));
+  text(color,w[j]>0?"Prüfen":"Umlegen");
+ }
+ text("heading",heads[i]);text("explain",notes[i]);text("metric",f(r.learned));
+ text("comp","Immer prüfen: "+f(r.always)+" · Nie: 1,000");
+ get("prev").disabled=i===0;get("next").textContent=i===5?"Zum Start":"Weiter";
+ labels.forEach((s,j)=>get("s"+j).setAttribute("aria-pressed",String(i===j)));
+}
+labels.forEach((s,i)=>get("s"+i).onclick=()=>show(i));
+get("prev").onclick=()=>show(Math.max(0,pos-1));
+get("next").onclick=()=>show((pos+1)%6);
+get("seed").onchange=()=>show(pos);
+function one(answer){
+ const old=value;
+ if(answer===null){value=0;text("formula","Startwert: 0,0000");}
+ else{
+ const score=Number(answer)-.30;
+ value=old+.05*(score-old);
+ text("formula",f(old,4)+" + 0,05 × ("+f(score,2)+" − ("+f(old,4)+")) ≈ "+f(value,4));
+ }
+ text("outcome",value>0?"Beim nächsten blauen Signal würde Genesis prüfen.":"Beim nächsten blauen Signal würde Genesis direkt umlegen.");
+}
+get("positive").onclick=()=>one(true);get("negative").onclick=()=>one(false);get("reset").onclick=()=>one(null);
+get("bars").innerHTML=data.cpu.map(([count,secs])=>'<div class="line '+(count===8?"pick":"")+'"><span>'+count+(count===1?" Prozess":" Prozesse")+'</span><div class="rail"><div class="bar" style="width:'+100*secs/data.cpu[0][1]+'%"></div></div><b class="num">'+f(secs,2)+' s</b></div>').join("");
+show(2);one(null);
+</script></body></html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Genesis · Der unsichtbare Raumwechsel</title>
+<style>
+:root{--ink:#152f33;--muted:#516b6a;--paper:#f4f4ef;--green:#006554;--mint:#c3f1d2;--line:#d6dfd8;--rust:#aa411f}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 'Segoe UI',system-ui,sans-serif}
+main{width:min(1110px,93%);margin:0 auto 46px}
+header,.row,.actions,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:21px 0;border-bottom:1px solid #c9d4cd;color:var(--muted);font-size:14px}
+.brand{font-size:18px;font-weight:720;letter-spacing:-.4px;color:var(--ink);display:flex;align-items:center;gap:10px}
+.mark{display:inline-flex;align-items:center;gap:3px;transform:skew(-14deg);width:29px;height:26px}
+.mark i{background:var(--green);height:14px;width:6px;border-radius:4px}
+.mark i:nth-child(2){height:24px}.mark i:last-child{height:19px}
+h1,h2,p{margin:0}h1{font-size:clamp(29px,4.2vw,48px);font-weight:620;letter-spacing:-.044em;line-height:1.13}
+h2{font-size:21px;letter-spacing:-.45px;font-weight:650}
+p{color:var(--muted)}.intro{margin:26px 0 23px}.intro p{max-width:800px;margin-top:10px;font-size:17px}
+.panel{padding:22px 24px;border:1px solid var(--line);border-radius:18px;background:white;min-width:0}
+.setup{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px;margin-bottom:16px}
+.setup h2{margin-bottom:4px}.setup p,.hint,.grey{font-size:14px;color:var(--muted)}
+.group{display:flex;align-items:stretch;gap:4px;border-radius:12px;background:#edf1ec;padding:4px}
+button{color:var(--ink);font:inherit;font-weight:620;background:white;border:1px solid var(--line);border-radius:10px;padding:10px 15px;cursor:pointer;transition:background .12s}
+button:hover:enabled{background:#e2f4ea}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #cf822b;outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+.group button{padding:11px 6px;flex:1;background:none;border:0;border-radius:8px;font-size:15px}
+.group button[aria-pressed=true],.primary,.primary:hover:enabled{background:var(--green);color:white}
+.primary:hover:enabled,.group button[aria-pressed=true]:hover:enabled{background:#004e41}
+.layout{display:grid;grid-template-columns:1.13fr 1fr;gap:16px;}
+.scene{background:#123639;color:#effaf4;border:0;display:flex;flex-direction:column}
+.scene h2{font-size:20px}.scene .meta span{color:#c3dcd4;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:16px}
+.chips span,.chips button{font:500 14px/1.5 Consolas,monospace;color:#e5efeb;border:1px solid #4b6a69;border-radius:7px;padding:5px 8px;background:#214448}
+.chips button{border-color:#9bbfba;color:var(--mint);font-weight:700}
+.chips button:hover:enabled{background:#2b5c5b}.check{margin-top:11px;font-size:14px;color:#c9e2dd;display:flex;align-items:center;gap:7px}
+input{width:16px;height:16px;accent-color:#33896e;margin:0}
+.doors{display:flex;gap:16px;justify-content:center;align-items:end;margin:27px 0 15px;border-bottom:1px solid #537878;flex:1}
+.door{position:relative;display:grid;align-content:center;text-align:center;width:34%;max-width:146px;height:149px;border:2px solid #648585;border-bottom:0;border-radius:12px 12px 0 0;background:#1f4448;color:#bed3d1}
+.door:after{content:"";position:absolute;top:52%;right:10px;border-radius:50%;width:7px;height:7px;background:currentColor}
+.door strong{font-size:18px}.door span{font-size:14px}
+.door.chosen{background:#b4edc7;color:#0c4237;border-color:#d6ffe2;box-shadow:0 0 36px #a0efc71c}
+.door.chosen:before{content:"Wahl";font-size:12px;font-weight:700;position:absolute;top:10px;left:0;right:0}
+.scene .row{color:#cbe1df;font-size:14px}.scene .row b{color:#fff;font-size:16px}
+.actions{margin-top:19px;flex-wrap:wrap}
+.actions button{flex:auto}.actions .primary{background:var(--mint);color:#123639;border-color:transparent}.actions .primary:hover:enabled{background:white}
+.next{color:#fff;background:transparent;border-color:#759996}.next:hover:enabled{color:var(--ink)}
+.memory{display:flex;flex-direction:column;gap:13px}.memory p{font-size:15px}.minor{font-size:14px;padding:7px 10px}
+.state{display:grid;gap:6px;font:14px/1.45 Consolas,monospace;color:#3e5651;font-variant-numeric:tabular-nums}
+.state>div{display:grid;grid-template-columns:24px 1fr 54px;gap:12px;align-items:center;text-align:right}
+.track{height:12px;position:relative;border-radius:4px;background:#edf1ed}
+.track:before{content:"";position:absolute;left:50%;height:100%;width:1px;background:#91aaa4}
+.track i{position:absolute;height:100%;background:#167860;border-radius:3px;transition:left .2s,width .2s}.track .neg{background:#bd7555}
+.axis{color:#697e7b;font-size:12px}.axis span{display:flex;justify-content:space-between}
+#feedback{margin-top:auto;border-radius:10px;padding:12px 14px;background:#f0f3f0;color:#304e4a;font-size:15px;min-height:64px}
+#feedback[data-ok=yes]{background:#e3f5e9;color:#125039}#feedback[data-ok=no]{background:#fff0e6;color:#85391d}
+.history{margin:16px 0}.scroll{overflow:auto;max-height:350px}.history p{margin:11px 0 0}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0 0;text-align:left;font-size:14px}
+th,td{border-bottom:1px solid #e6ebe7;padding:9px 10px;white-space:nowrap}th{color:var(--muted);font-weight:550}
+td.good{color:var(--green)}td.bad{color:var(--rust)}
+details{padding:16px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:650}
+details p{max-width:850px;margin-top:10px}code{font:14px Consolas,monospace;overflow-wrap:anywhere}footer{font-size:13px;color:var(--muted)}
+@media(max-width:790px){.layout,.setup{grid-template-columns:1fr}.setup{gap:14px}.panel{padding:18px}.intro p{font-size:16px}.door{height:130px}header{font-size:12px}.door{width:41%}.group button{font-size:14px}.intro{margin:20px 0}.row,.meta{flex-wrap:wrap}.state>div{gap:7px}.brand{font-size:17px}.scene .row{gap:4px}.memory{gap:10px}}
+@media(max-width:385px){.panel{padding:14px}.group button{font-size:13px;padding:10px 4px}header{align-items:flex-start;flex-wrap:wrap}.actions{gap:8px}.group{gap:2px}h2{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Genesis</div>
+<span id="label">Türlabor · Offline</span></header>
+<div class="intro"><h1>Erkennt Genesis den Raumwechsel?</h1>
+<p>Teste in <b>Routine</b> dreimal eine Tür, ohne die Lampen zu ändern. Wechsle dann zu <b>Kombination</b>. Was passiert mit der Wahl vor und nach der ersten Rückmeldung?</p></div>
+<section class="panel setup">
+<div><h2>Dein Raum</h2><p id="rule"></p></div>
+<div class="group" role="group" aria-label="Regel der Simulation">
+<button id="room0" aria-pressed="true">Routine</button>
+<button id="room1" aria-pressed="false">Kombination</button>
+<button id="room2" aria-pressed="false">Zufall</button>
+</div></section>
+<div class="layout">
+<section class="panel scene">
+<div class="meta"><h2 id="doorNo">Tür 1 von 20</h2><span id="hits"></span></div>
+<div class="chips" aria-label="Sensordaten vor der Wahl">
+<button id="a" title="Vorzeichen von A wechseln"></button><button id="b" title="Vorzeichen von B wechseln"></button><span id="n1"></span><span id="n2"></span><span>Bias 1</span></div>
+<label class="check"><input type="checkbox" id="vary"> Lampen nach jeder Tür neu auslosen</label>
+<div class="doors">
+<div class="door" id="left"><strong>Links</strong><span>−1</span></div>
+<div class="door" id="right"><strong>Rechts</strong><span>+1</span></div>
+</div>
+<div class="row"><span id="status">Nächste Wahl</span><b id="pick"></b></div>
+<div class="row"><span>Dasselbe Bild, acht Nullen</span><b id="baseline"></b></div>
+<div class="actions"><button id="test" class="primary">Tür testen →</button><button id="five" class="next">5 Türen testen</button></div>
+</section>
+<section class="panel memory">
+<div class="row"><h2>Kurzzeitgedächtnis</h2><button class="minor" id="clear">Zustand löschen</button></div>
+<p>Acht Zahlen im RAM. Erst nach der Rückmeldung werden sie neu berechnet. Der Raumname geht nie ins Netz.</p>
+<div class="state" id="state"></div>
+<div role="status" id="feedback" aria-live="polite"></div>
+</section>
+</div>
+<section class="panel history">
+<div class="row"><h2>Entscheidungen</h2><button id="reset" class="minor">Neuer Besuch</button></div>
+<p id="none" class="hint">Noch keine Tür getestet. Die grün markierte Wahl ist die Vorhersage des Netzes.</p>
+<div class="scroll"><table id="history" hidden><thead><tr><th>Tür</th><th>Raum</th><th>A / B</th><th>Wahl</th><th>Mit Nullen</th><th>Richtig wäre</th><th>Ergebnis</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+<details><summary>Was sieht das Netz tatsächlich?</summary>
+<p>Vor der Wahl: zwei Lampen A und B, zwei zufällige Störwerte N1 und N2, eine konstante 1 für den Bias und die acht Zahlen vom letzten Schritt. Du kannst A und B anklicken. Mit B = +1 verlangen beide festen Regeln dieselbe Tür, mit B = −1 die entgegengesetzte. Nur der Simulator kennt die aktive Regel.</p>
+<p>Nach der Wahl: Gewählte Seite (links −1, rechts +1) und Erfolg (+1 oder −1). Weil genau eine von zwei Türen richtig ist, lässt sich die richtige Seite der vergangenen Tür als Wahl × Erfolg berechnen. <span id="channel"></span></p>
+<p>„Dasselbe Bild, acht Nullen“ ist eine zweite Rechnung mit identischen Gewichten, die den echten Verlauf nicht verändert. „Zustand löschen“ setzt dagegen die acht Werte im laufenden Versuch zurück. Es löscht weder die Anzeige des Verlaufs noch das Gelernte in den Gewichten.</p>
+</details>
+<details><summary>Wo ist das Training?</summary>
+<p>Dieses Labor rechnet mit einem eingefrorenen Netz aus Python, ohne Server oder Speicherung im Browser. Es zeigt, wie Genesis sein Verhalten während eines Besuchs anpasst. Es trainiert nicht nach. Ein neuer Besuch beginnt mit null Zustand, aber denselben Gewichten.</p>
+<p>Die Prozentzahl zur Wahl kommt aus der Stärke der Netzausgabe, nicht aus gemessener Genauigkeit. Nach 20 Türen endet der Besuch. Im Zufallsraum ist die richtige Seite bei jeder Tür neu ausgelost.</p>
+</details>
+<footer id="version"></footer>
+</main>
+<script>
+"use strict";
+const model=/*MODEL*/;
+/*ENGINE*/
+
+const ai=doorEngine(model);
+const $=id=>document.getElementById(id);
+const rooms=["Routine","Kombination","Zufall"];
+const fmt=(n,d=0)=> (n<0 ? "−" : n>0 ? "+" : "")+Math.abs(n).toFixed(d).replace(".",",");
+const decision=a=>a===1 ? "Rechts" : "Links";
+const pick=()=>Math.random()<0.5 ? -1 : 1;
+const newImage=()=>[pick(),pick(),Math.random()*.9-.45,Math.random()*.9-.45,1];
+const describe=(el,s)=>el.textContent=s;
+let h,room,x,n,hits;
+const meters=[];
+for(let i=0;i<model.memory;i++){
+  const line=document.createElement("div");
+  line.innerHTML='<span>h'+(i+1)+'</span><span class="track"><i></i></span><span></span>';
+  $("state").appendChild(line);
+  meters.push([line.querySelector("i"),line.lastChild]);
+}
+const axis=document.createElement("div");
+axis.className="axis";
+axis.innerHTML="<span></span><span><b>−1</b><b>0</b><b>+1</b></span><span></span>";
+$("state").appendChild(axis);
+function message(text,kind=""){
+  $("feedback").dataset.ok=kind;
+  describe($("feedback"),text);
+}
+function display(){
+  const done=n>=20;
+  const pred=ai.decide(x,h);
+  const control=ai.decide(x,ai.empty());
+  describe($("rule"),["Richtig ist A. Nur du siehst den Raum.","Richtig ist A × B. Der Wechsel bleibt verborgen.","Die richtige Seite wird für jede Tür neu ausgelost."][room]);
+  for(let i=0;i<3;i++) $("room"+i).setAttribute("aria-pressed",String(i===room));
+  describe($("doorNo"),done ? "Besuch beendet" : "Tür "+(n+1)+" von 20");
+  describe($("hits"),hits+" von "+n+" richtig");
+  describe($("a"),"A "+fmt(x[0]));
+  describe($("b"),"B "+fmt(x[1]));
+  describe($("n1"),"N1 "+fmt(x[2],2));
+  describe($("n2"),"N2 "+fmt(x[3],2));
+  $("left").classList.toggle("chosen",!done && pred.choice===-1);
+  $("right").classList.toggle("chosen",!done && pred.choice===1);
+  describe($("status"),done ? "Ergebnis" : "Nächste Wahl");
+  describe($("pick"),done ? hits+" von 20" : decision(pred.choice)+" · "+(100*pred.chance).toFixed(1).replace(".",",")+" %");
+  describe($("baseline"),done ? "–" : decision(control.choice));
+  $("five").disabled=done || n>15;
+  for(const id of ["test","a","b","vary","clear","room0","room1","room2"]) $(id).disabled=done;
+  $("none").hidden=n>0;
+  $("history").hidden=n===0;
+  $("clear").disabled=done || h.every(v=>v===0);
+  h.forEach((v,i)=>{
+    const [bar,value]=meters[i];
+    bar.style.left=(50+Math.min(v,0)*50)+"%";
+    bar.style.width=Math.abs(v*50)+"%";
+    bar.classList.toggle("neg",v<0);
+    describe(value,fmt(v,2));
+  });
+}
+function step(){
+  if(n>=20) return;
+  // Nur die Umwelt kennt das Ziel. Das Netz erfährt erst hinterher, ob es richtig lag.
+  const goal=room===2 ? pick() : (room===0 ? x[0] : x[0]*x[1]);
+  const d=ai.decide(x,h);
+  const empty=ai.decide(x,ai.empty());
+  const ok=d.choice===goal;
+  h=ai.observe(x,h,d.choice,ok);
+  n++;
+  if(ok)hits++;
+  const row=$("rows").insertRow(0);
+  const cells=[n,rooms[room],fmt(x[0])+" / "+fmt(x[1]),decision(d.choice),
+               decision(empty.choice),decision(goal),ok?"Treffer":"Fehler"];
+  cells.forEach(value=>describe(row.insertCell(),value));
+  row.lastChild.className=ok?"good":"bad";
+  message("Tür "+n+": "+decision(d.choice)+(ok?" war richtig. ":" war falsch. ")+
+          (n===20?"Der Besuch ist zu Ende.":"Die Rückmeldung hat die acht Werte aktualisiert."),ok?"yes":"no");
+  if($("vary").checked && n<20)x=newImage();
+  display();
+}
+function reset(){
+  n=0;hits=0;room=0;
+  h=ai.empty();x=[1,-1,.23,-.17,1];
+  $("vary").checked=false;
+  $("rows").replaceChildren();
+  message("Alle acht Werte starten bei null. Die Gewichte sind bereits trainiert.");
+  display();
+}
+for(let i=0;i<3;i++)$("room"+i).onclick=()=>{
+  if(i===room)return;
+  room=i;
+  message("Raum gewechselt. Eingabe und Zustand sind gleich, also bleibt auch die Wahl gleich.");
+  display();
+};
+for(const [i,id] of ["a","b"].entries())$(id).onclick=()=>{
+  x[i]*=-1;
+  message("Lampe geändert. Der Zustand bleibt gleich, bis du die Tür testest.");
+  display();
+};
+$("clear").onclick=()=>{
+  h=ai.empty();
+  message("Zustand gelöscht. Genesis sieht dieselben Lampen wie zuvor, aber hat keine Vorgeschichte mehr.");
+  display();
+};
+$("test").onclick=step;
+$("five").onclick=()=>{for(let i=0;i<5;i++)step();};
+$("reset").onclick=reset;
+describe($("label"),"Offline · "+model.visits.toLocaleString("de-DE")+" Trainingsbesuche");
+describe($("version"),"Genesis 0.4 · "+model.mode+" · Startwert "+model.seed+" · Keine Verbindung nach außen");
+describe($("channel"),{
+  raw:"Das Netz erhält hier die vergangene Wahl und den Erfolg getrennt.",
+  signed:"Die Rechnung übernimmt hier der Code und gibt dem Speicher die rekonstruierte Seite.",
+  gated:"Hier multipliziert der Code alle fünf vergangenen Sensorwerte mit dieser Seite, bevor das Netz seine acht Zahlen aktualisiert. Das ist eine eingebaute Lernhilfe."
+}[model.mode]);
+reset();
+</script>
+</body>
+</html>

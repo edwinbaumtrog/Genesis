@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis · Wann weiß ich genug?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153a34;background:#f6f5ee;font:16px/1.53 system-ui,sans-serif}
+main{width:min(1010px,93%);margin:0 auto 60px}header,.row,.controls,.mini,.choices,.history{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header{justify-content:space-between;padding:26px 0 15px;border-bottom:1px solid #cbd4cb}header strong{letter-spacing:.13em}
+small,.small{color:#4d6861;font-size:.88rem}h1,h2,p{margin:0}h1{font:normal clamp(2.1rem,5vw,3.8rem)/1.07 Georgia,serif;letter-spacing:-.04em;margin:28px 0 12px}
+h2{font-size:1.28rem;line-height:1.22}.lead{max-width:760px;font-size:1.08rem;margin-bottom:20px}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#fffefa;border:1px solid #bfccc5;border-radius:10px;padding:10px 15px;max-width:100%}
+button{font-weight:600}button:hover,select:hover{border-color:#136753}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #db9035;outline-offset:3px}
+button[aria-pressed=true],#next{color:white;background:#096453;border-color:#096453}button:disabled{opacity:.52;cursor:default}
+.choices{margin:12px 0 16px}.choices button{flex:1 1 190px}
+.panel{display:grid;grid-template-columns:42% 1fr;border:1px solid #ccd6ce;border-radius:20px;overflow:hidden;background:#fffefa}
+.scene{padding:24px;background:#163f38;color:#fcf9eb;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.scene small{color:#b4d7c8}.mini{gap:7px}.mini b{font-size:1.2rem}.unit{text-align:center;background:#284f47;padding:10px 4px 8px;flex:1;border-radius:10px;display:grid;justify-items:center;gap:7px}
+.track{height:68px;width:34px;background:#0f302a;border-radius:22px;border:1px solid #78948a;display:flex;padding:4px;justify-content:center;align-items:flex-end}
+.knob{background:#e8e7dd;width:24px;height:24px;border-radius:50%}.up .track{align-items:flex-start;background:#136654}.up .knob{background:#b3f0b3}.unit span{font-size:.88rem}
+.door{border:3px solid #92afa5;width:65px;height:88px;margin:0 auto;position:relative;border-radius:6px 6px 0 0;display:grid;place-items:center;font:36px Georgia,serif;color:#f8da92}
+.door.open{background:#bdf2bf;color:#103930;border-color:#bdf2bf}.door.shut{background:#574739;color:#ffdea3;border-color:#f3be8a}
+.label{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;font-weight:bold}.info{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:14px}
+#decision{font-size:1.65rem;line-height:1.15;letter-spacing:-.035em}.branch{background:#edf3e9;padding:12px 15px;border-radius:9px}
+.history span{font:600 .85rem ui-monospace,monospace;border-radius:6px;padding:5px 8px;background:#e8f4e4;color:#125340}.history span.no{background:#f9eddf;color:#72471b}
+.history{gap:6px}.history:empty{display:none}.controls{margin-top:auto}#reset{font-weight:500}#status{font-size:.92rem;color:#48675d}
+section{margin-top:24px}.note{margin:12px 0 20px;max-width:860px}summary{cursor:pointer;font-weight:650}details{margin-top:12px}
+.measures{padding:22px 0;border-top:1px solid #c5cfc4}.chart{display:grid;gap:12px;margin:18px 0}.barrow{display:grid;grid-template-columns:minmax(135px,1fr) 1.65fr 52px;align-items:center;gap:10px;font-size:.95rem}
+.trackbar{height:13px;border-radius:4px;background:#e2e7dd}.bar{height:100%;background:#789a8d;border-radius:4px}.accent .bar{background:#08725c}.accent{font-weight:700}
+.num{font-variant-numeric:tabular-nums;text-align:right}#mode{font-size:.9rem}.row{justify-content:space-between}
+#evidence{line-height:1.5}#last{font-size:.94rem;color:#cbf0d7}#last:empty{display:none}
+@media(max-width:720px){.panel{grid-template-columns:1fr}.scene{padding:18px;gap:10px}.unit{padding:6px 1px;gap:4px}.track{height:51px;width:28px}.knob{height:18px;width:18px}.door{height:65px;width:50px}.choices{gap:6px}.choices button{flex-basis:100%;padding:8px}.info{gap:11px}.row select{width:100%}.barrow{font-size:.84rem;grid-template-columns:134px 1fr 40px;gap:5px}header{padding-top:14px}h1{margin-top:18px}}
+</style>
+<main>
+<header><strong>GENESIS</strong><small>0.8 &nbsp; / &nbsp; Schalterlabor</small></header>
+<h1>Wann weiß ich genug?</h1>
+<p class="lead" id="intro"></p>
+<div class="row"><label for="mode"><strong>Welche Tür möchtest du testen?</strong></label>
+<select id="mode"><option value="0">Beispiel mit zwei Schaltern</option><option value="1">Andere Tür, gleiches Vorwissen</option><option value="2">Messfall mit vier Schaltern</option></select></div>
+<div class="choices" role="group" aria-label="Ziel wählen">
+<button id="pass">Einfach öffnen</button><button id="short">So wenig wie möglich umlegen</button><button id="explain">Die ganze Regel kennen</button>
+<button id="balanced" hidden>Kürzester Weg · allgemein fragen</button>
+</div>
+<div class="panel">
+ <div class="scene">
+  <div class="row"><span id="label" class="label"></span><small id="state"></small></div>
+  <div id="switches" class="mini"></div>
+  <div style="text-align:center"><div class="door" id="door">?</div></div>
+  <p id="last"></p><small id="evidence"></small>
+ </div>
+ <div class="info" aria-live="polite">
+  <div id="status"></div><h2 id="decision"></h2>
+  <p id="reason"></p>
+  <div id="branch" class="branch"></div>
+  <div class="history" id="history"></div>
+  <div class="controls"><button id="next"></button><button id="reset">Von vorn</button></div>
+ </div>
+</div>
+<p class="small note">Eine Frage ist ein Test an einer Kopie der Tür. Die echten Schalter bleiben bis zur Ausführung aus. Die Tür verrät nicht von selbst, ob sie gerade offen ist. Ein Test zählt als Frage, nicht als Umlegen.</p>
+<details><summary>Was weiß Genesis wirklich?</summary><p id="prior" class="note"></p>
+<p>Eine Regel ist hier eine Liste der Stellungen, bei denen die Tür aufgeht. Genesis darf nur bestimmte Arten von Regeln in Betracht ziehen. Es streicht jede, die einer Beobachtung widerspricht. Alle Angaben gelten für unveränderliche Türen aus dieser vorgegebenen Menge.</p>
+<p class="note">Dies ist eine Offline-Wiedergabe der Python-Entscheidungen. Die ersten beiden Türen sind Lehrbeispiele. Der Messfall ist gezielt ausgewählt und mit den aufgezeichneten Fragen abgeglichen. Die Antworten der Tür liegen für die Wiedergabe in der Datei, nicht im Eingabewissen des Planers.</p></details>
+<section class="measures">
+<h2>Wie viele zusätzliche Fragen waren es im Schnitt?</h2>
+<p id="sample" class="note"></p>
+<div class="chart" id="chart"></div>
+<p class="note" id="finding"></p><p id="price" class="note"></p>
+<details><summary>Welche Fälle wurden gezählt?</summary><p class="note">Nur Fälle mit vier Schaltern, in denen nach zwei Gegenproben aus 0.7 noch mehrere Regeln möglich waren und die einfache Vermutung nicht widerlegt war. Jeder Verlauf wurde mit allen 16 Startstellungen kombiniert. Die Aufgaben sind also nicht unabhängig. In allen Verläufen gab es bereits eine bekannte Öffnung. Beide Strategien für den kürzesten Weg erreichten hier immer das Minimum.</p>
+<p>Die allgemeine Frage teilt die möglichen Regeln möglichst gleichmäßig auf. Die gezielte Variante bevorzugt eine Frage, nach der bei beiden Antworten ein kürzester Plan feststeht. Gibt es keine solche Frage, macht sie es wie die allgemeine Variante. Dieser Nachtest entstand nach Sichtung derselben Daten. Er ist kein unabhängiger Test. Ein symbolisches Programm wählt Fragen nach vorgegebenen Zielen, kein neuronales Netz lernt neue Ziele.</p></details>
+</section>
+<noscript>Bitte JavaScript lokal aktivieren, um das Beispiel zu sehen.</noscript>
+</main>
+<script>
+"use strict";
+const model=/*MODEL*/;
+const el=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString("de-DE");
+const decimal=x=>x.toFixed(2).replace(".",",");
+const letters="ABCD";
+const modes=["pass","short","explain","balanced"];
+let which=0,goal="pass",step=0,done=false;
+const describe=s=>[...s].flatMap((b,i)=>b==="1"?[letters[i]]:[]).join(" und ")||"kein Schalter";
+const say=s=>s? s+" einschalten":"Nichts umlegen";
+const label=s=>s.includes("1")?"Nur "+describe(s)+" an":"Alle aus";
+function draw(){
+ const scene=model.stories[which],routes=scene.routes,trail=routes[goal],d=trail[step];
+ const real=which===2,asking=d.kind==="ask",small=!real,prev=trail[step-1];
+ const state=done?d.end:asking?d.question:scene.start;
+ el("intro").textContent=real?"Alle vier Schalter sind aus. Genesis hat schon gesehen: D alleine öffnet die Tür. Muss es noch etwas prüfen?":"A und B sind aus. Genesis weiß nur: Ist A an und B aus, geht die Tür auf. Muss es noch etwas prüfen? Ändere das Ziel und vergleiche.";
+ el("balanced").hidden=!real;
+ for(const k of modes)el(k).setAttribute("aria-pressed",String(goal===k));
+ el("label").textContent=done?"Ausgeführt":asking?"Vorschau der Testfrage":"Ausgangsstellung";
+ el("state").textContent=state;
+ el("switches").innerHTML=[...state].map((bit,i)=>'<div class="unit '+(bit==="1"?"up":"")+'"><b>'+letters[i]+'</b><div class="track"><div class="knob"></div></div><span>'+(bit==="1"?"An":"Aus")+'</span></div>').join("");
+ const known=Object.fromEntries(scene.history);
+ for(const frame of trail.slice(0,step))known[frame.question]=frame.result;
+ const open=done?true:known[state];
+ el("door").className="door "+(open===true?"open":open===false?"shut":"");
+ el("door").textContent=open===true?"✓":open===false?"×":"?";
+ el("door").setAttribute("aria-label",open===true?"Tür offen":open===false?"Tür zu":"Türzustand unbekannt");
+ el("last").textContent=done?"Die Tür ist offen.":prev?"Letzter Test: "+label(prev.question)+" → "+(prev.result?"offen":"zu"):"";
+ el("evidence").textContent=real?"Schon beobachtet: D allein öffnet. C und D zusammen öffnen auch. Fünf weitere Stellungen öffnen nicht.":"Schon beobachtet: A an, B aus → offen.";
+ el("status").textContent=step+(step===1?" Test":" Tests")+" · "+d.left+(d.left===1?" mögliche Regel":" mögliche Regeln");
+ let title,reason,detail;
+ if(asking){
+  title="Öffnet die Tür bei „"+label(state)+"“?";
+  if(goal==="explain"){
+   reason="Für diese Aufgabe genügt es nicht, eine funktionierende Stellung zu kennen. Genesis muss auch für alle anderen Stellungen wissen, ob die Tür öffnet.";
+  }else if(goal==="balanced"){
+   reason="Zum Vergleich: Auch hier soll Genesis möglichst wenig umlegen. Es fragt aber zuerst dort, wo die Antwort möglichst viele Regeln ausschließt.";
+  }else{
+   reason="Einen Weg kennt Genesis schon. Aber vielleicht muss es gar nichts umlegen. Genau das soll der Test klären.";
+  }
+  detail=d.one_enough.includes(state)&&goal==="short"?
+   "Wenn ja: nichts ändern. Wenn nein: "+(real?"D":"A")+" einschalten. In beiden Fällen reicht diese eine Antwort.":
+   "Bei „offen“ bleiben "+d.yes+" Regeln möglich, bei „zu“ "+d.no+".";
+ }else{
+  title=done?"Tür offen":say(d.switches||"");
+  if(goal==="pass")reason="Genesis hat diese Stellung schon erfolgreich getestet. Es muss nicht wissen, ob es noch einfacher geht.";
+  else if(goal==="explain")reason=real?"Jetzt ist die ganze Regel bekannt: D muss an sein, A und B müssen aus sein. C spielt keine Rolle.":which===0?"Jetzt ist die ganze Regel bekannt: Solange B aus ist, öffnet die Tür. A ist egal.":"Jetzt ist die ganze Regel bekannt: Nur A an und B aus öffnet die Tür.";
+  else if(!step)reason="Die bisherigen Beobachtungen reichen schon aus.";
+  else reason=d.switches?"Alle Schalter aus funktioniert nicht. Ein Schalter reicht. Weniger ist unmöglich.":"Die Tür ist schon offen. Weniger als null Schalter kann man nicht umlegen.";
+  detail=done?step+(step===1?" zusätzliche Frage, ":" zusätzliche Fragen, ")+d.switches.length+(d.switches.length===1?" Schalter umgelegt.":" Schalter umgelegt.")+" "+(d.left>1?"Die genaue Regel ist noch unklar.":"Die ganze Regel ist bekannt."):
+   goal==="pass"?"Wähle jetzt „So wenig wie möglich umlegen“. Dasselbe Vorwissen, aber eine andere Entscheidung.":d.left>1?"Noch "+d.left+" Regeln passen. Alle stimmen darin überein, was jetzt zu tun ist.":"Nur noch eine Regel passt zu allen Beobachtungen.";
+ }
+ el("decision").textContent=title;el("reason").textContent=reason;el("branch").textContent=detail;
+ el("history").innerHTML=trail.slice(0,step).map(f=>'<span class="'+(f.result?"yes":"no")+'">'+f.question+" "+(f.result?"offen":"zu")+"</span>").join("");
+ el("next").textContent=asking?"Stellung testen":done?"Anderes Ziel ansehen":"Plan ausführen";
+ el("reset").disabled=!step&&!done;
+ el("prior").textContent="Von links nach rechts: "+letters.slice(0,state.length).split("").join(", ")+". 1 heißt an, 0 heißt aus. Vor dem ersten Test: "+scene.history.map(([s,b])=>s+" → "+(b?"offen":"zu")).join("; ")+".";
+}
+function choose(k){goal=k;step=0;done=false;draw()}
+for(const k of modes)el(k).onclick=()=>choose(k);
+el("mode").onchange=()=>{which=Number(el("mode").value);choose(goal==="balanced"&&which!==2?"short":goal)};
+el("next").onclick=()=>{
+ if(done){choose(goal==="pass"?"short":goal==="explain"?"pass":"explain");return}
+ if(model.stories[which].routes[goal][step].kind==="ask")step++;else done=true;
+ draw();
+};
+el("reset").onclick=()=>choose(goal);
+el("sample").textContent=fmt(model.cases)+" offene Fälle aus Genesis 0.7, jeweils mit 16 Startstellungen. Das ergibt "+fmt(model.total)+" Aufgaben mit vier Schaltern.";
+const names=["Einfach öffnen","Kürzester Weg · allgemein fragen","Kürzester Weg · gezielt fragen","Ganze Regel lernen"];
+el("chart").innerHTML=model.values.map(([value],i)=>'<div class="barrow '+(i===2?"accent":"")+'"><span>'+names[i]+'</span><div class="trackbar"><div class="bar" style="width:'+100*value/5+'%"></div></div><b class="num">'+decimal(value)+'</b></div>').join("");
+el("finding").textContent="Gezieltes Fragen brauchte in "+fmt(model.better)+" Aufgaben weniger Tests als allgemeines Fragen. In "+fmt(model.uncertain)+" Aufgaben stand ein kürzester Plan fest, obwohl die vollständige Regel noch unklar war.";
+el("price").textContent="Und wenn eine Frage so viel kostet wie ein Schalter? Dann kostet sicheres Öffnen im Mittel "+decimal(model.values[0][1])+" Schritte, gezieltes Fragen plus kürzester Weg dagegen "+decimal(model.values[2][0]+model.values[2][1])+". Weniger umzulegen heißt also nicht automatisch, insgesamt schneller zu sein.";
+draw();
+</script>
+</html>

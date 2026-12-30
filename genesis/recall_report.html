@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Genesis 0.10 · Wenn die alte Regel zurückkommt</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183c36;background:#f6f5ee;font:16px/1.49 system-ui,sans-serif}
+main{width:min(980px,93%);margin:0 auto 48px}header,.row,.keys,.nav,.stages,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}header{border-bottom:1px solid #c5d2c8;padding:26px 0 15px}header b{letter-spacing:.13em}
+h1,h2,h3,p{margin:0}h1{font:normal clamp(2.2rem,4.7vw,3.8rem)/1.04 Georgia,serif;letter-spacing:-.043em;margin:28px 0 16px}
+h2{font-size:1.28rem;line-height:1.24;margin:6px 0 10px}h3{font-size:1rem}p{max-width:780px}small,.small{font-size:.89rem;color:#48655e}p+p{margin-top:11px}
+button,select{background:#fffef9;color:inherit;font:inherit;cursor:pointer;border:1px solid #bdcdc3;border-radius:10px;padding:10px 12px;font-weight:620;max-width:100%}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c68235;outline-offset:3px}
+button:hover{border-color:#0a715d}button[aria-pressed=true],#next{background:#106552;color:white;border-color:#106552}
+button:disabled{opacity:.42;cursor:default}.panel{border-radius:18px;border:1px solid #c6d5ca;background:#fffefa;overflow:hidden}
+.stages{margin:20px 0;gap:8px;align-items:stretch}.stages>div{flex:1;background:#e6ede7;border-radius:12px;padding:14px;min-width:145px}.stages>div:last-child{background:#ffebcf}
+.stages small,.stages b{display:block}.stages b{font-size:1.02rem;margin:5px 0}.stages span{color:#638476}
+.nav{gap:7px;margin:12px 0}.nav button{flex:1;font-size:.95rem}.stepper{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0 18px}.stepper button{padding:9px 5px}
+.trial{display:grid;grid-template-columns:47% 1fr}.left{padding:23px;background:#193f38;color:#fcfbef;display:grid;align-content:start;gap:15px}.left small{color:#c7e3d6}
+.swatch{width:12px;height:12px;border-radius:4px;display:inline-block;margin-right:6px}.blue{background:#87cdff}.orange{background:#ffbd75}
+.states{display:grid;grid-template-columns:1.28fr 1fr 1fr;align-items:center;text-align:center;gap:15px 6px;font-size:.94rem}.states .label{text-align:left}
+.states strong{display:block}.states small{display:block;font-variant-numeric:tabular-nums}.states .good{color:#abedc6}.states .bad{color:#ffcca2}
+.detail{display:grid;gap:14px;padding:24px;align-content:start}.detail h2,.detail p{margin:0}.strip{padding:13px;border-radius:9px;background:#e9f1e8}
+#desc{min-height:84px}.bignum{font:2.1rem Georgia,serif;letter-spacing:-.02em}.keys{gap:8px;font-size:.93rem}
+section{padding:20px 0 0;margin-top:24px;border-top:1px solid #c3cdc6}
+.legend{font-size:.9rem;margin-top:11px}.tag{display:inline-block;border-radius:4px;width:13px;height:13px;vertical-align:-1px;margin-right:6px}
+#dots{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:18px 0}.tile{font-size:.83rem;padding:8px 0;color:#154238;border:1px solid transparent;border-radius:8px;position:relative}
+.early{background:#f9ddbd}.right{background:#c2e8d2}.other{background:#dce7f1}.none{background:#e2e8df}
+.tile[aria-pressed=true]{color:#17372e;border:2px solid #123f33;box-shadow:inset 0 0 0 2px #fff}.tile:hover{box-shadow:0 0 0 1px #0e614b}
+details{margin-top:17px}summary{cursor:pointer;font-weight:650}details p{margin-top:9px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}.metric{padding:16px 19px}
+#scores{display:grid;gap:13px;padding:20px;margin-top:14px}.line{display:grid;grid-template-columns:175px 1fr 54px;gap:12px;align-items:center;font-size:.93rem}
+.rail{background:#e8ebe4;border-radius:6px;height:14px}.bar{height:100%;border-radius:6px;background:#93aca4}.highlight .bar{background:#0b705d}.highlight{font-weight:bold}.num{text-align:right;font-variant-numeric:tabular-nums}
+.note{padding:13px 15px;background:#e3ece1;border-left:3px solid #126353;margin-top:14px}
+@media(max-width:680px){header{padding-top:14px}h1{margin-top:20px}.trial{grid-template-columns:1fr}.nav button{flex-basis:100%}.stages{display:grid;grid-template-columns:1fr;gap:6px;margin:14px 0}.stages>div{padding:8px 11px}.stages small,.stages b{display:inline;margin-right:6px}.stages span{display:none}.line{grid-template-columns:125px 1fr 49px;gap:8px;font-size:.86rem}#scores{padding:13px}.left,.detail{padding:17px}.summary{gap:7px}.metric{padding:12px}.bignum{font-size:1.75rem}#dots{grid-template-columns:repeat(8,1fr)}.stepper button{font-size:.87rem}.states{font-size:.9rem}.states small{font-size:.8rem}#desc{min-height:0}}
+</style></head>
+<body><main>
+<header><b>GENESIS</b><small>0.10 &nbsp; / &nbsp; Gedächtnisversuch G11</small></header>
+<h1>Die alte Türregel ist zurück.<br>Merkt Genesis das?</h1>
+<p>Eine Tür sicher zu öffnen kostet einen Handgriff. Vorher nachzusehen, ob sie schon offen ist, kostet 0,30 Punkte. Genesis lernt aus jeder bezahlten Prüfung, bei welcher Farbe es sich lohnt, nachzusehen.</p>
+<div class="stages">
+<div><small>1–600 · Welt A</small><b>Blau oft offen</b>Bei Orange selten.</div>
+<div><small>601–1.200 · Welt B</small><b>Orange oft offen</b>Bei Blau selten.</div>
+<div><small>Ab 1.201 · Dein Vergleich</small><b id="context"></b>Kein Hinweis an Genesis.</div>
+</div>
+<p class="small">Nach 500 Begegnungen speichert das Programm einmal die beiden gelernten Werte. Sie bleiben als Kopie erhalten, auch wenn Genesis im Alltag weiterlernt. Ändere jetzt die Welt nach Begegnung 1.200.</p>
+<div class="nav" role="group" aria-label="Welt nach Begegnung 1200">
+<button id="return">Alte Regel kehrt zurück</button><button id="stay">Nichts ändert sich</button><button id="new">Beide oft offen</button>
+</div>
+<div class="row"><label for="seed"><b>Einzelnen Lernlauf ansehen</b></label><select id="seed"></select></div>
+<div class="stepper" id="time" role="group" aria-label="Schritte ab Begegnung 1200"></div>
+<div class="panel trial">
+<div class="left">
+<small id="where"></small>
+<div class="states" id="states"></div>
+<small>„Prüfen“ bedeutet: Der Wert liegt über null. „Umlegen“ bedeutet: direkt die bekannte sichere Stellung wählen. Hier siehst du die Entscheidung ohne erzwungenen Test.</small>
+</div>
+<div class="detail" aria-live="polite">
+<h2 id="message"></h2>
+<p id="desc"></p>
+<div class="strip" id="status"></div>
+<div class="keys"><button id="prev">Zurück</button><button id="next">Weiter</button><button id="contrast">Gegenbeispiel</button></div>
+</div></div>
+<p class="legend">Der Vergleich zeigt echte gespeicherte Messpunkte, keine Live-Simulation. Die Zeile „Kopie“ zeigt, was die Erinnerung allein empfehlen würde. Ob Genesis sie tatsächlich verwendet, zeigt die Zeile „Mit Archiv“.</p>
+<section><h2>Wann griff Genesis auf die Kopie zu?</h2>
+<p id="tally"></p>
+<div id="dots" aria-label="Alle 32 Läufe"></div>
+<div class="legend"><span><i class="tag early"></i>Zu früh</span><span><i class="tag right"></i>Abruf bei Rückkehr</span><span><i class="tag other"></i>Abruf ohne Rückkehr</span><span><i class="tag none"></i>Kein Abruf</span></div>
+<p class="small" style="margin-top:10px">Eine Zahl steht für einen ganzen Lauf. Wähle eine davon, um die zugehörigen Gewichte oben zu sehen. Für jeden Lauf ist nur ein Abruf erlaubt.</p></section>
+<section>
+<h2>Hat die Kopie geholfen?</h2>
+<p>Mittlere Kosten der ersten 100 Begegnungen im ausgewählten Zweig, einschließlich Erkundung. Niedriger ist besser. Die Balken beginnen bei null.</p>
+<div id="scores" class="panel"></div>
+<p class="note" id="finding"></p>
+<details><summary>Welche Vergleiche sind fair?</summary>
+<p><b>Ohne Archiv:</b> Das ursprüngliche Verfahren aus 0.9 lernt einfach weiter.</p>
+<p><b>Mit Archiv:</b> Wenn die Kopie mehrere bezahlte Antworten hinreichend besser erklärt, ersetzt sie die aktuellen Werte. Der Zeitpunkt ist nicht vorgegeben.</p>
+<p><b>Reset beim Signal:</b> Derselbe Detektor setzt die Werte auf null. So prüfen wir, ob der Inhalt der alten Kopie hilft. <b>Werte tauschen:</b> Beim selben Signal werden nur Blau und Orange vertauscht. Auch diese beiden Kontrollen verwenden die Kopie für die Erkennung.</p>
+<p><b>Erzwungener Neustart:</b> Die Simulation setzt die Werte zum exakten Beginn des dritten Abschnitts auf null. Das ist ein zusätzlicher Zeitvorteil, den die anderen Varianten nicht erhalten. Auch wenn sich nichts ändert, erfolgt dieser Neustart.</p></details>
+</section>
+<section><h2>Speichern und Wiedererkennen sind zwei Aufgaben</h2>
+<p id="separate"></p>
+<p>Der Mechanismus kann aus einer alten Erfahrung schließen, dass Nachsehen sinnvoll ist. Er kennt die Türregel nicht direkt. Dass wir zwei Werte kopieren und wann wir das tun, haben wir programmiert. Genesis hat diese Gedächtnisstruktur nicht selbst entwickelt.</p>
+<details><summary>Messmethode und Grenzen</summary>
+<p>32 aufeinander abgestimmte Zufallsfolgen. 158 reservierte Türregeln derselben Familie wie in 0.9. Alle Varianten eines Starts sehen dieselben Türen und Erkundungsimpulse. Welche Prüfungen sie bezahlen, hängt von ihrer eigenen Entscheidung ab. Nur bezahlte Tests geben Feedback. In zehn Prozent der Trainingsfälle erzwingt die Simulation eine Prüfung.</p>
+<p>Die Entscheidungen in der Ansicht nutzen eingefrorene Werte und keine Exploration. Die Kosten stammen dagegen aus dem tatsächlich durchlaufenen Training. Die neuen Situationen beginnen mit demselben gespeicherten Zustand nach 1.200 Episoden. Das ist ein kleines System mit zwei aktuellen und höchstens zwei archivierten Lernwerten. Kein Beleg für Bewusstsein oder allgemeines Erinnern.</p>
+<p>Im ZIP stehen der vorher festgelegte Messplan, die Rohdaten, die Kontrollen und ein Befehl für die vollständige Wiederholung. Die Ansicht benötigt kein Internet.</p></details>
+</section>
+</main><script>
+"use strict";
+const data=/*MODEL*/;
+const el=id=>document.getElementById(id);
+const txt=(id,v)=>el(id).textContent=v;
+const num=(x,p=3)=>x.toFixed(p).replace(".",",");
+const names={return:"Blau wieder oft offen",stay:"Orange bleibt oft offen",new:"Beide Farben oft offen"};
+const target={return:[true,false],stay:[false,true],new:[true,true]};
+const methods={plain:"Ohne Archiv",archive:"Mit Archiv",reset:"Reset beim Signal",flip:"Werte tauschen",cold:"Erzwungener Neustart"};
+const stages=data.paths[0].cases.return.archive.map(p=>p.step);
+const f=x=>x>0?"prüfen":"umlegen";
+const valid=(xs,key)=>xs.every((v,i)=>(v>0)===target[key][i]);
+let world="return",which=data.paths.findIndex(p=>p.cases.return.at!==null),pos=0;
+if(which<0)which=0;
+const stagesHTML=stages.map((x,i)=>'<button id="t'+i+'" title="'+x+' neue Begegnungen">'+(i===0?"Start":"+"+x)+'</button>').join("");
+el("time").innerHTML=stagesHTML;
+el("seed").innerHTML=data.paths.map((r,j)=>'<option value="'+j+'">Lauf '+(j+1)+' · '+r.seed+'</option>').join("");
+el("dots").innerHTML=data.paths.map((r,i)=>'<button id="p'+i+'" class="tile">'+(i+1)+'</button>').join("");
+function paint(){
+ const d=data.paths[which],row=d.cases[world],info=data.summary.worlds[world];
+ const at=stages[pos],current=row.archive[pos].values,trigger=row.at;
+ el("seed").value=String(which);
+ Object.keys(names).forEach(k=>el(k).setAttribute("aria-pressed",String(k===world)));
+ stages.forEach((v,i)=>el("t"+i).setAttribute("aria-pressed",String(pos===i)));
+ txt("context",names[world]);txt("where","Lauf "+(which+1)+" · "+(at===0?"Noch keine neue Erfahrung":at+" neue Begegnungen"));
+ let out='<span></span><b><i class="swatch blue"></i>Blau</b><b><i class="swatch orange"></i>Orange</b>';
+ for(const [name,vals] of [["Kopie",d.saved],["Ohne Archiv",row.plain[pos].values],["Mit Archiv",current]]){
+  out+='<b class="label">'+name+'</b>'+vals.map((v,j)=>'<div><strong class="'+((v>0)===target[world][j]?"good":"bad")+'">'+f(v)+'</strong><small>'+num(v,4)+'</small></div>').join("");
+ }
+ el("states").innerHTML=out;
+ const already=trigger!==null&&trigger<=at;
+ let title,body;
+ if(d.early){
+  title="Der Abruf kam zu früh.";
+  body="Genesis hat die Kopie in der zweiten Welt eingesetzt. Die alte Regel war damals noch falsch. Es darf kein zweites Mal auf die Kopie zugreifen und muss jetzt mit den laufenden Werten weiterlernen.";
+ }else if(already){
+  title=world==="return"?"Die alte Regel wurde abgerufen.":"Das Signal hat sich getäuscht.";
+  body="Nach "+trigger+" neuen Begegnungen hat Genesis die gespeicherten Werte übernommen. "+(world==="return"?"Die alte Zuordnung passt wieder.":"Die alte Zuordnung passt nicht zu beiden Farben.")+" Danach lernt es weiter.";
+ }else{
+  title=at===0?"Noch kein Hinweis auf einen Wechsel.":"Noch kein Abruf.";
+  body=world==="stay"?"Die bestehende Regel gilt weiter. Wenn die Kopie jetzt aktiviert wird, verdrängt sie eine passende Erfahrung.":"Die Welt hat sich verändert. Genesis sieht keine Überschrift mit der neuen Regel. Erst selbst bezahlte Tests können einen Abruf auslösen.";
+ }
+ txt("message",title);txt("desc",body);
+ txt("status",valid(current,world)?"Das aktive Modell mit Archiv entscheidet bei beiden Farben passend.":"Das aktive Modell mit Archiv liegt bei mindestens einer Farbe falsch.");
+ el("prev").disabled=pos===0;txt("next",pos===stages.length-1?"Zum Anfang":pos===0?"10 Begegnungen später":"Weiter");
+ let opposite=data.paths.findIndex(v=>v.early!==d.early);
+ el("contrast").disabled=opposite<0;
+ for(const [n,p] of data.paths.entries()){
+  const when=p.cases[world].at,button=el("p"+n);
+  button.className="tile "+(p.early?"early":when===null?"none":world==="return"?"right":"other");
+  button.setAttribute("aria-pressed",String(n===which));
+  button.title="Lauf "+(n+1)+": "+(p.early?"zu früh":when===null?"kein Abruf":"nach "+when+" Episoden");
+ }
+ txt("tally",data.summary.early_triggers+" von "+data.summary.n+" Läufen hatten die einmalige Chance schon vor der dritten Welt verbraucht. Im gewählten Zweig kam es danach in "+info.fired+" Läufen zum Abruf, davon "+info.by100+" in den ersten 100 Begegnungen.");
+ const stats=info.methods;
+ el("scores").innerHTML=Object.entries(methods).map(([k,label])=>'<div class="line '+(k==="archive"?"highlight":"")+'"><span>'+label+'</span><div class="rail"><div class="bar" style="width:'+100*stats[k].early/1.30+'%"></div></div><b class="num">'+num(stats[k].early)+'</b></div>').join("");
+ const plain=stats.plain,arch=stats.archive;
+ const benefit=100*(plain.early-arch.early)/plain.early;
+ txt("finding","Verglichen mit der Variante ohne Archiv sind die Kosten mit Archiv hier "+num(Math.abs(benefit),1)+" % "+(benefit>0?"niedriger.":"höher.")+" In "+plain.wins+" Läufen war das Archiv günstiger, in "+plain.ties+" gleich teuer, in "+plain.losses+" teurer. "+(world==="return"?"Ein vom Versuchsleiter exakt zum Wechsel erzwungener Neustart war im Mittel noch günstiger.":"Nur im ersten Zweig kehrt die alte Regel vollständig zurück."));
+ txt("separate","Vor dem ersten neuen Erlebnis hätte die gespeicherte Kopie in "+data.summary.copy.useful+" von "+data.summary.n+" Läufen zur alten Welt gepasst. Die laufenden Werte von 0.9 passten in "+data.summary.plain.useful+" Läufen. Das sagt noch nicht, ob Genesis im passenden Moment auf die Kopie zugreift.");
+}
+const change=(key,n,t)=>{world=key;which=n;pos=t;paint()};
+Object.keys(names).forEach(k=>el(k).onclick=()=>change(k,which,0));
+stages.forEach((_,i)=>el("t"+i).onclick=()=>change(world,which,i));
+data.paths.forEach((_,i)=>el("p"+i).onclick=()=>change(world,i,pos));
+el("seed").onchange=()=>change(world,Number(el("seed").value),pos);
+el("prev").onclick=()=>change(world,which,Math.max(0,pos-1));
+el("next").onclick=()=>change(world,which,(pos+1)%stages.length);
+el("contrast").onclick=()=>change(world,data.paths.findIndex(v=>v.early!==data.paths[which].early),pos);
+paint();
+</script></body></html>

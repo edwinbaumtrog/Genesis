@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Genesis · Bewegungen vorhersagen</title>
+<style>
+:root{--ink:#172e35;--dim:#516b72;--paper:#f5f6f1;--teal:#007260;--border:#d2dfd9;--a:#386ed9;--b:#c36315;--rust:#b54531}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+main{max-width:1076px;width:93%;margin:0 auto 34px}
+header,.row,.buttons,.legend{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--dim)}
+.brand{display:flex;align-items:center;font-size:19px;font-weight:700;color:var(--ink);gap:10px;letter-spacing:-.4px}
+.brand b{display:flex;gap:3px;align-items:center;transform:skew(-14deg)}
+.brand i{width:6px;border-radius:4px;height:15px;background:var(--teal)}
+.brand i:nth-child(2){height:24px}.brand i:last-child{height:19px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.2vw,48px);font-weight:620;letter-spacing:-.043em;line-height:1.13}
+h2{font-size:21px;font-weight:660;letter-spacing:-.45px}h3{font-size:16px;font-weight:660}
+p,.hint,footer{color:var(--dim)}.intro{margin:27px 0 23px}.intro p{font-size:17px;margin-top:9px;max-width:860px}
+section{padding:22px 24px;border:1px solid var(--border);border-radius:18px;background:white;margin-top:16px;min-width:0}
+.setup,.layout{display:grid;grid-template-columns:1fr 1.03fr;gap:18px;align-items:center}
+.setup{margin-top:0;gap:12px 24px}.setup label{display:block;font-weight:620;font-size:15px;margin-bottom:6px}
+.layout{align-items:stretch;margin-top:16px}.layout section{margin:0}.layout .right{display:flex;flex-direction:column;gap:14px}
+button,select{font:inherit;font-weight:600;cursor:pointer;background:white;border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--ink);min-width:0}
+select{max-width:100%;width:100%;font-size:15px;padding:11px 9px}button:hover:enabled{background:#e8f4ec}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #e8a24e;outline-offset:3px}
+button:disabled,select:disabled{opacity:.52;cursor:default}
+.group{background:#edf1ed;border-radius:12px;display:flex;gap:5px;padding:4px}
+.group button{flex:1;background:transparent;border:0;border-radius:8px;font-size:15px;padding:9px}
+.group button[aria-pressed=true]{background:var(--a);color:white}
+#amber[aria-pressed=true]{background:#ab5015}
+.camera{background:#102e36;color:#ecf8f6;display:flex;flex-direction:column;gap:13px;border-color:#102e36}
+.camera .hint{color:#bbd1d2;font-size:14px}.board{display:grid;grid-template-columns:repeat(9,1fr);aspect-ratio:1;gap:3px;width:min(100%,356px);margin:0 auto}
+.cell{background:#20424a;border-radius:4px;position:relative}
+.cell i,.cell b,.cell em{position:absolute;display:block;border-radius:50%}
+.cell i{inset:23%;background:#c9dce6aa}
+.cell b{inset:19%;background:#75b9ff;box-shadow:0 0 15px #59acff66}
+#grid.orange b{background:#ffb35f;box-shadow:0 0 15px #ffae525c}
+.cell em{inset:4%;border:2px dashed #b3f3c4}.cell em.bad{border-color:#ff9082}
+.cell .hit{border-style:solid;border-color:#b3f3c4}
+.legend{color:#d2e4e6;justify-content:center;gap:8px 18px;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;display:inline-block;border-radius:50%;background:#75b9ff}
+.legend .past{background:#9ab0b9}.legend .aim{background:none;border:1.8px dashed #b3f3c4}
+.msg{background:#edf4ee;border-radius:10px;font-size:15px;padding:13px;min-height:64px;color:#294841}
+.msg.no{background:#fff0e7;color:#883e25}.msg.yes{background:#e0f6e8;color:#005947}
+#directions{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#directions button{padding:7px 3px;font-size:14px}
+#directions b{display:block;font-size:20px;line-height:1.2}
+#directions button[aria-pressed=true]{background:#dff4e9;color:#005f4b;border-color:#007260}
+.reading{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8ede7;padding:8px 0;gap:12px;font-size:15px;flex-wrap:wrap}
+.reading strong{font-size:17px}.buttons{margin-top:auto;gap:8px}.buttons button{flex:1}
+button.primary{background:var(--teal);color:white;border-color:transparent}.primary:hover:enabled{background:#005748}
+.hint{font-size:14px}.sub{margin-top:7px;max-width:840px}.buttons .primary{flex:2}
+.scroll{overflow:auto}table{border-collapse:collapse;font-size:14px;width:100%;text-align:right;font-variant-numeric:tabular-nums;margin:13px 0 10px}
+td,th{padding:10px 12px;white-space:nowrap;border-bottom:1px solid #e0e9e3}td:first-child,th:first-child{text-align:left;padding-left:4px}th{font-weight:550;color:var(--dim)}
+tr.focus{background:#ecf7f1;font-weight:650}tr.focus td:first-child{padding-left:9px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.scale{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.scale>span{width:9ch}.track{flex:1;background:#eef2ee;height:11px;border-radius:5px;overflow:hidden}.track i{display:block;height:100%;border-radius:5px}
+.scale b{min-width:69px;text-align:right}.notes{font-size:15px;margin-top:14px;color:var(--dim)}.notes b{color:var(--ink)}
+details{margin-top:15px;border-top:1px solid var(--border);padding:14px 0 2px}summary{cursor:pointer;font-weight:620}details p{margin:10px 0;max-width:865px}
+footer{padding:16px 2px;font-size:13px}code{font:14px Consolas,monospace;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:820px){.setup,.layout,.pair{grid-template-columns:1fr}.layout{gap:12px}section{padding:18px}.intro{margin:19px 0}.intro p{font-size:16px}.board{width:min(100%,320px)}.camera{gap:12px}.group button{font-size:14px}.intro p{margin-top:8px}header{font-size:12px}}
+@media(max-width:410px){section{padding:14px}#directions button{font-size:12px}h2{font-size:19px}.buttons button{font-size:14px;padding:10px}.legend{gap:8px 10px}.reading{font-size:14px} .camera .row{gap:6px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><b aria-hidden="true"><i></i><i></i><i></i></b>Genesis</div><span id="header">Weltlabor · Offline</span></header>
+<div class="intro"><h1>Wo ist das Licht im nächsten Bild?</h1>
+<p id="intro">Du steuerst die Kamera. Genesis sagt die nächste Position voraus, bevor sich das Licht bewegt. An den Rändern geht es auf der anderen Seite weiter.</p></div>
+<section class="setup">
+<div><label for="phase">Lernstand</label><select id="phase"></select></div>
+<div><label id="worldLabel">Bewegung des Lichts</label>
+<div class="group" role="group" aria-labelledby="worldLabel">
+<button id="blue" aria-pressed="true">Blau · Geradeaus</button>
+<button id="amber" aria-pressed="false">Orange · Abbiegen</button></div></div>
+</section>
+<div class="layout">
+<section class="camera">
+<div class="row"><h2>Kamerabild</h2><span class="hint" id="step"></span></div>
+<div id="grid" class="board" role="img" aria-label="Kamerabild"></div>
+<div class="legend"><span><i class="past"></i>Vorher</span><span><i id="dot"></i><span id="time">Jetzt</span></span><span><i class="aim"></i>Vorhersage</span></div>
+</section>
+<section class="right">
+<h2>Wohin bewegst du die Kamera?</h2>
+<p class="hint">Ändere den Befehl, ohne die Zeit weiterlaufen zu lassen. Bewegt sich die Vorhersage mit?</p>
+<div id="directions" role="group" aria-label="Kamerabefehl"></div>
+<div>
+<div class="reading"><span>Vorheriger Befehl</span><strong id="past"></strong></div>
+<div class="reading"><span>Genesis tippt auf</span><strong id="choice"></strong></div>
+<div class="reading"><span>Stärke der Vorhersage</span><strong id="prob"></strong></div>
+<div class="reading"><span>Tatsächliche Position</span><strong id="real">Noch verdeckt</strong></div>
+</div>
+<div id="message" class="msg" role="status" aria-live="polite"></div>
+<div class="buttons"><button class="primary" id="next">Vorhersage prüfen →</button><button id="restart">Neu starten</button></div>
+</section>
+</div>
+<section id="single" hidden>
+<h2>Dein Python-Lernstand</h2>
+<p id="run" class="sub"></p>
+<div class="scroll"><table><thead><tr><th>Aufgabe</th><th>Blau</th><th>Orange</th></tr></thead><tbody id="localScores"></tbody></table></div>
+<details><summary>Die letzten 20 Entscheidungen vor dem Lernen</summary>
+<div class="scroll"><table><thead><tr><th>Schritt</th><th>Kamera</th><th>Tipp</th><th>Ist</th><th>Wiederholter Schritt</th></tr></thead><tbody id="log"></tbody></table></div>
+</details>
+</section>
+<section id="results" hidden>
+<h2>Was bleibt nach dem Wechsel?</h2>
+<p id="summary" class="sub"></p>
+<div class="pair">
+<div><h3>Nur neue Beispiele · Blau</h3><div id="noReplay"></div></div>
+<div><h3>Mit Wiederholung · Blau</h3><div id="withReplay"></div></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Nach 4.800 Schritten</th><th>Gewichte</th><th>Blau</th><th>Orange</th><th>Mittel</th></tr></thead><tbody id="final"></tbody></table></div>
+<p class="notes" id="contrast"></p>
+<details open><summary>Kann das Netz etwas Neues kombinieren?</summary>
+<p>Im Training durfte die Kamera nie zweimal direkt nacheinander in dieselbe Richtung fahren. Im Test tut sie genau das. Zweimal Halt zählt nicht. Jede Bewegungsart wird in 16 solchen Fällen und 84 bekannten Kombinationen geprüft.</p>
+<div class="scroll"><table><thead><tr><th>Variante</th><th>Blau · bekannt</th><th>Blau · neu</th><th>Orange · bekannt</th><th>Orange · neu</th></tr></thead><tbody id="transfer"></tbody></table></div>
+<p class="hint">Unbekannte Aktionspaare, keine unbekannte Physik. Die neue Regel beim Farbwechsel muss Genesis erst lernen.</p>
+</details>
+<details><summary>Wie fair ist der Vergleich?</summary>
+<p>Die ersten vier Varianten starten nach Blau als Kopien desselben Lernstands. Alle erhalten nach jeweils vier Schritten eine zusätzliche Gewichtsänderung: entweder noch einmal mit dem jüngsten Beispiel oder mit einer zufälligen Erfahrung aus dem bisherigen Verlauf. Die zweite Variante darf höchstens 128 komprimierte Beispiele behalten. Dieser externe Speicher wird nur beim Training gelesen. Vor jedem Test bekommt ein separates Netz nur die Gewichte.</p>
+<p>Das breitere Netz wird direkt vor der ersten orangefarbenen Aufgabe von 16 auf 24 verborgene Einheiten erweitert. Wir teilen acht Ausgänge so auf, dass die Vorhersage im Moment der Erweiterung gleich bleibt. Die Zahl der Updates bleibt gleich, der Rechenaufwand nicht. Die letzte Variante sieht die Bilder, bekommt aber beim Üben und beim Test keine Kamerabewegungen mitgeteilt.</p>
+<p id="baselines"></p>
+<p id="seedInfo"></p>
+</details>
+</section>
+<section>
+<h2>Was Genesis wirklich lernt</h2>
+<p class="sub">Beim Training bekommt Genesis keine Zielkoordinate vor der Entscheidung. Genesis tippt zuerst. Dann liefert das nächste Bild die Antwort. Ein Fehler verändert die Gewichte. Im Browser vergleichst du bereits gespeicherte Gewichte, ohne sie zu verändern.</p>
+<details><summary>Welche Informationen sieht es?</summary>
+<p>Die Kamera hat 9 × 9 Pixel. Ein von uns geschriebener Sensor misst, wie weit der einzige Lichtpunkt seit dem vorigen Bild gewandert ist. Dazu kommen Farbe, letzter und nächster Kamerabefehl und eine konstante 1. Die aktionsblinde Kontrolle lässt beide Befehle weg. Die Welt verrät dem Netz weder eine Richtung im Weltkoordinatensystem noch die Formel für die nächste Bewegung.</p>
+<p>Wir geben vor, dass genau ein Punkt bestehen bleibt und höchstens zwei Pixel pro Achse wandert. Das Netz ordnet 25 möglichen Verschiebungen Wahrscheinlichkeiten zu. Der Ring zeigt die stärkste davon. Die Prozentzahl ist deren Modellwert, keine gemessene Trefferquote.</p>
+</details>
+<details><summary>Wie kann ich einen Unterschied sichtbar machen?</summary>
+<p>Bleib bei Blau. Schalte zwischen den Lernständen um, ohne das Bild zu verändern. Mit „Vorhersage prüfen“ siehst du die wirkliche Folge. Danach kannst du „Nächster Schritt“ wählen. Prüfe auch, was passiert, wenn du zweimal nacheinander nach Osten fährst.</p>
+<p>Im Training gibt eine Zufallsstrategie die Befehle. Hier steuerst du die Kamera. Die Farbe ist ein sichtbarer Hinweis auf die jeweilige Regel. Blau bewegt sich geradeaus, Orange dreht sich vor der nächsten Bewegung um 90° im Uhrzeigersinn. Der helle Ring kann genau über dem Licht liegen. Der blasse Punkt ist das vorige Bild.</p>
+</details>
+</section>
+<footer id="version"></footer>
+</main>
+<script>
+"use strict";
+const data=/*TRAINED*/;
+/*NET*/
+
+const $=id=>document.getElementById(id);
+const show=(id,txt)=>$(id).textContent=txt;
+const pct=v=>(100*v).toLocaleString("de-DE",{maximumFractionDigits:2})+" %";
+const fmt=v=>v.toLocaleString("de-DE");
+const coord=p=>"("+((p%9)+1)+" | "+(1+Math.floor(p/9))+")";
+const names=["Halt","Nord","Ost","Süd","West"], arrows=["•","↑","→","↓","←"];
+const vectors=[[0,0],[0,-1],[1,0],[0,1],[-1,0]];
+const sample=Boolean(data.study);
+let colour=1,act=0,previous=0,from=39,now=40,heading=2,tick=1,open=false,predicted,truth,turned;
+function element(tag,parent,value){
+  let obj=document.createElement(tag);parent.appendChild(obj);
+  if(value!==undefined)obj.textContent=value;
+  return obj;
+}
+for(const [i,m] of data.models.entries()){
+  let item=element("option",$("phase"),m.name+" · "+fmt(m.tick)+" Schritte");
+  item.value=String(i);
+}
+$("phase").value=sample?"3":"0";
+const model=()=>data.models[Number($("phase").value)];
+$("phase").disabled=!sample;
+const spots=[];
+for(let i=0;i<81;i++) {
+  const box=element("div",$("grid"));box.className="cell";spots.push(box);
+}
+const directions=names.map((name,i)=>{
+  const b=element("button",$("directions"));element("b",b,arrows[i]);element("span",b,name);
+  b.onclick=()=>{act=i;render()};return b;
+});
+function move(p,dx,dy){return ((Math.floor(p/9)+dy+9)%9)*9+(p%9+dx+9)%9;}
+function future(){
+  // Nur der Simulator kennt die Richtung. Erst nach der Prognose aufrufen.
+  const next=colour===1 ? heading : heading%4+1;
+  const [dx,dy]=vectors[next], [cx,cy]=vectors[act];
+  return {index:move(now,dx-cx,dy-cy),heading:next};
+}
+function restart(){
+  from=39;now=40;heading=2;previous=0;act=0;tick=1;open=false;
+  render();
+}
+function render(){
+  const m=model();
+  predicted=pixelPredict(m.weights,from,now,colour,previous,act,m.mode==="blind");
+  $("blue").setAttribute("aria-pressed",String(colour===1));
+  $("amber").setAttribute("aria-pressed",String(colour===-1));
+  $("grid").classList.toggle("orange",colour<0);
+  $("dot").style.background=colour===1?"#75b9ff":"#ffb35f";
+  directions.forEach((b,i)=>{b.setAttribute("aria-pressed",String(i===act));b.disabled=open});
+  for(const s of spots)s.replaceChildren();
+  element("i",spots[open?now:from]);
+  element("b",spots[open?truth:now]);
+  const ring=element("em",spots[predicted.index]);
+  const ok=predicted.index===truth;
+  if(open)ring.className=ok?"hit":"bad";
+  show("time",open?"Ergebnis":"Jetzt");
+  show("step","Schritt "+tick+" · "+(open?"Auflösung":"Vorhersage"));
+  show("past",names[previous]);show("choice",coord(predicted.index));
+  show("prob",pct(predicted.score));show("real",open?coord(truth):"Noch verdeckt");
+  $("grid").setAttribute("aria-label","Vorher "+coord(open?now:from)+", Licht "+coord(open?truth:now)+", Vorhersage "+coord(predicted.index));
+  $("message").className="msg"+(open?(ok?" yes":" no"):"");
+  let msg=open?(ok?"Treffer. Der Ring und das Licht liegen übereinander.":"Daneben. Der rote Ring zeigt den Tipp, der farbige Punkt das Ergebnis."):
+    "Der gestrichelte Ring zeigt den Tipp. Die Koordinaten zählen ab links oben: Spalte, dann Zeile.";
+  if(!open && m.mode==="blind")msg="Diese Kontrolle erhält keine Befehle. Ein anderer Befehl ändert ihren Tipp nicht.";
+  if(!open && previous===act && act!==0)msg="Transfertest: Zweimal dieselbe Fahrt hintereinander gab es im Training nie.";
+  show("message",msg);
+  show("next",open?"Nächster Schritt →":"Vorhersage prüfen →");
+}
+$("blue").onclick=()=>{colour=1;restart()};
+$("amber").onclick=()=>{colour=-1;restart()};
+$("restart").onclick=restart;
+$("phase").onchange=render;
+$("next").onclick=()=>{
+  if(!open){
+    const result=future(); truth=result.index; turned=result.heading; open=true;
+  }else{
+    previous=act;from=now;now=truth;heading=turned;tick++;open=false;
+  }
+  render();
+};
+function line(id,values,highlight=false){
+  const tr=$(id).insertRow();if(highlight)tr.className="focus";
+  for(const v of values)tr.insertCell().textContent=v;
+}
+function scale(id,label,value){
+  const node=element("div",$(id));node.className="scale";
+  element("span",node,label);
+  const out=element("div",node);out.className="track";
+  const fill=element("i",out);fill.style.width=(100*value)+"%";fill.style.background="#386ed9";
+  element("b",node,pct(value));
+}
+function summary(){
+  show("header","Weltlabor 0.5 · "+(sample?"Vergleich":"Einzelstand")+" · Offline");
+  if(!sample){
+    $("single").hidden=false;
+    const m=model(),v=m.score;
+    show("run",data.mode+" · "+fmt(m.tick)+" Vorhersagen · "+fmt(data.updates)+" Gewichtsupdates · "+fmt(m.count)+" Parameter. Vor dem Lernen insgesamt "+fmt(data.hits)+" Treffer. In den letzten Schritten ging es um "+(data.recent.at(-1)?.colour===-1?"Orange":"Blau")+".");
+    line("localScores",["Alle 100 Fälle pro Regel",pct(v.blue),pct(v.amber)],true);
+    line("localScores",["84 bekannte Kombinationen",pct(v.seen_blue),pct(v.seen_amber)]);
+    line("localScores",["16 neue Kombinationen",pct(v.repeat_blue),pct(v.repeat_amber)]);
+    for(const ev of data.recent.slice().reverse())line("log",[ev.step,names[ev.action],coord(ev.guess),coord(ev.actual),ev.rehearsal??"–"]);
+    show("version","Genesis 0.5 · Startwert "+data.seed+" · Mit Python weiterlernen und die lokale Datei erneut öffnen.");
+    if(data.recent.at(-1)?.colour===-1)colour=-1;
+    return;
+  }
+  $("results").hidden=false;
+  const stats=data.study, n=data.trials;
+  const curve=stats.curve;
+  show("intro","Vergleiche bei Blau „Nur neue Beispiele“ mit „Mit Wiederholung“. Die Bilder bleiben gleich. Ändert sich der Tipp? Du kannst auch selbst die Kamera bewegen.");
+  show("summary","Zuerst 2.400 Schritte mit blauem Licht, danach 2.400 mit orangefarbenem. Die Balken zeigen, wie häufig das Netz die alte blaue Bewegung im separaten Test noch exakt traf. Mittel aus "+n+" gepaarten Starts.");
+  for(const [id,key] of [["noReplay","repeat"],["withReplay","replay"]]){
+    for (const k of [0,1200,2400,3000,3600,4800])scale(id,fmt(k),curve[key][String(k)].blue.mean);
+  }
+  for(const m of data.models.slice(2)){
+    const v=curve[m.mode]["4800"];
+    line("final",[m.name,fmt(m.count),pct(v.blue.mean),pct(v.amber.mean),pct(v.balanced.mean)],m.mode==="replay");
+    line("transfer",[m.name,pct(v.seen_blue.mean),pct(v.repeat_blue.mean),pct(v.seen_amber.mean),pct(v.repeat_amber.mean)],m.mode==="replay");
+  }
+  const d=stats.differences.replay_vs_repeat.balanced;
+  const val=v=>(100*v).toFixed(2).replace(".",",");
+  show("contrast","Mit Wiederholung minus nur neue Beispiele: "+val(d.mean)+" Prozentpunkte im gleich gewichteten Mittel. Näherungsweises 95-%-Intervall über die gepaarten Starts: "+val(d.low)+" bis "+val(d.high)+" Prozentpunkte. Kein Vergleich mit menschlichen Fähigkeiten.");
+  show("baselines","Blau ohne Netz: Das letzte Bild zu kopieren trifft in "+pct(data.baseline.copy)+" der Fälle. Einfach die vorige Bildbewegung fortzusetzen trifft in "+pct(data.baseline.inertia)+".");
+  show("seedInfo","Das Beispiel oben verwendet Startwert "+data.seed+", den ersten der "+n+" Starts. Die Tabellen zeigen alle Starts. Vor jedem Test werden die Gewichte eingefroren. Jede Farbe zählt im Mittel gleich. Gleich viele Updates bedeuten bei ungleicher Breite nicht gleich viel Rechenzeit.");
+  show("version","Genesis 0.5 · Startwerte "+data.seed+" bis "+(data.seed+n-1)+" · Lokale Simulation ohne Netzverbindung.");
+}
+summary();
+restart();
+</script>
+</body>
+</html>

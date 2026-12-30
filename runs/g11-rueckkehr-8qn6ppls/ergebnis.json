@@ -1,0 +1,945 @@
+{
+  "n": 32,
+  "early_triggers": 23,
+  "copy": {
+    "useful": 32,
+    "mean": 0.7805555555555556
+  },
+  "plain": {
+    "useful": 0,
+    "mean": 1.0634887005649718
+  },
+  "worlds": {
+    "return": {
+      "methods": {
+        "plain": {
+          "early": 0.96378125,
+          "total": 0.8284375,
+          "saving": 0.08021875,
+          "wins": 24,
+          "ties": 8,
+          "losses": 0,
+          "stable": 31,
+          "mean_probes": 305,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 1.0634887005649718,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 10,
+              "cost": 1.056631061676083,
+              "blue": 1,
+              "orange": 32
+            },
+            {
+              "step": 25,
+              "cost": 1.049773422787194,
+              "blue": 2,
+              "orange": 32
+            },
+            {
+              "step": 50,
+              "cost": 1.0034082215160076,
+              "blue": 5,
+              "orange": 19
+            },
+            {
+              "step": 100,
+              "cost": 0.8785465218926554,
+              "blue": 18,
+              "orange": 1
+            },
+            {
+              "step": 200,
+              "cost": 0.7962548552259887,
+              "blue": 30,
+              "orange": 1
+            },
+            {
+              "step": 600,
+              "cost": 0.7805555555555556,
+              "blue": 32,
+              "orange": 0
+            }
+          ]
+        },
+        "archive": {
+          "early": 0.8835625,
+          "total": 0.8051666666666667,
+          "saving": 0.0,
+          "wins": 0,
+          "ties": 32,
+          "losses": 0,
+          "stable": 32,
+          "mean_probes": 325.75,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 1.0546470397834276,
+              "blue": 1,
+              "orange": 31
+            },
+            {
+              "step": 10,
+              "cost": 0.9878817973163843,
+              "blue": 9,
+              "orange": 25
+            },
+            {
+              "step": 25,
+              "cost": 0.9436734934086629,
+              "blue": 14,
+              "orange": 20
+            },
+            {
+              "step": 50,
+              "cost": 0.8915291019303202,
+              "blue": 19,
+              "orange": 11
+            },
+            {
+              "step": 100,
+              "cost": 0.8099701330037665,
+              "blue": 28,
+              "orange": 1
+            },
+            {
+              "step": 200,
+              "cost": 0.7825395774482109,
+              "blue": 32,
+              "orange": 1
+            },
+            {
+              "step": 600,
+              "cost": 0.7805555555555556,
+              "blue": 32,
+              "orange": 0
+            }
+          ]
+        },
+        "reset": {
+          "early": 0.9161875,
+          "total": 0.8124739583333334,
+          "saving": 0.032625,
+          "wins": 20,
+          "ties": 12,
+          "losses": 0,
+          "stable": 32,
+          "mean_probes": 319.53125,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 1.0634887005649718,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 10,
+              "cost": 1.046710952212806,
+              "blue": 1,
+              "orange": 27
+            },
+            {
+              "step": 25,
+              "cost": 1.0221699917608287,
+              "blue": 4,
+              "orange": 25
+            },
+            {
+              "step": 50,
+              "cost": 0.9337533839453861,
+              "blue": 14,
+              "orange": 15
+            },
+            {
+              "step": 100,
+              "cost": 0.8236854107815442,
+              "blue": 26,
+              "orange": 1
+            },
+            {
+              "step": 200,
+              "cost": 0.7893972163370998,
+              "blue": 31,
+              "orange": 1
+            },
+            {
+              "step": 600,
+              "cost": 0.7805555555555556,
+              "blue": 32,
+              "orange": 0
+            }
+          ]
+        },
+        "flip": {
+          "early": 0.89390625,
+          "total": 0.8081666666666667,
+          "saving": 0.010343749999999999,
+          "wins": 8,
+          "ties": 22,
+          "losses": 2,
+          "stable": 32,
+          "mean_probes": 323.625,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 1.056631061676083,
+              "blue": 1,
+              "orange": 32
+            },
+            {
+              "step": 10,
+              "cost": 1.0055651188794728,
+              "blue": 7,
+              "orange": 27
+            },
+            {
+              "step": 25,
+              "cost": 0.9613568149717514,
+              "blue": 12,
+              "orange": 22
+            },
+            {
+              "step": 50,
+              "cost": 0.9003707627118644,
+              "blue": 18,
+              "orange": 12
+            },
+            {
+              "step": 100,
+              "cost": 0.8168277718926553,
+              "blue": 27,
+              "orange": 1
+            },
+            {
+              "step": 200,
+              "cost": 0.7893972163370998,
+              "blue": 31,
+              "orange": 1
+            },
+            {
+              "step": 600,
+              "cost": 0.7805555555555556,
+              "blue": 32,
+              "orange": 0
+            }
+          ]
+        },
+        "cold": {
+          "early": 0.8384375,
+          "total": 0.7959270833333333,
+          "saving": -0.045125000000000005,
+          "wins": 8,
+          "ties": 0,
+          "losses": 24,
+          "stable": 32,
+          "mean_probes": 319.25,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 1.0,
+              "blue": 0,
+              "orange": 0
+            },
+            {
+              "step": 10,
+              "cost": 0.9550589983521658,
+              "blue": 8,
+              "orange": 5
+            },
+            {
+              "step": 25,
+              "cost": 0.8796249705743879,
+              "blue": 19,
+              "orange": 5
+            },
+            {
+              "step": 50,
+              "cost": 0.8139381767890772,
+              "blue": 28,
+              "orange": 3
+            },
+            {
+              "step": 100,
+              "cost": 0.7874131944444445,
+              "blue": 31,
+              "orange": 0
+            },
+            {
+              "step": 200,
+              "cost": 0.7805555555555556,
+              "blue": 32,
+              "orange": 0
+            },
+            {
+              "step": 600,
+              "cost": 0.7805555555555556,
+              "blue": 32,
+              "orange": 0
+            }
+          ]
+        }
+      },
+      "triggers": [
+        null,
+        5,
+        null,
+        15,
+        null,
+        null,
+        null,
+        9,
+        null,
+        null,
+        22,
+        null,
+        9,
+        null,
+        null,
+        11,
+        28,
+        null,
+        7,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        9,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "fired": 9,
+      "by100": 9
+    },
+    "stay": {
+      "methods": {
+        "plain": {
+          "early": 0.78071875,
+          "total": 0.7814635416666667,
+          "saving": -0.00953125,
+          "wins": 0,
+          "ties": 28,
+          "losses": 4,
+          "stable": 32,
+          "mean_probes": 334.90625,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 10,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 25,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 50,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 100,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 200,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 600,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            }
+          ]
+        },
+        "archive": {
+          "early": 0.79025,
+          "total": 0.7943697916666667,
+          "saving": 0.0,
+          "wins": 0,
+          "ties": 32,
+          "losses": 0,
+          "stable": 32,
+          "mean_probes": 329.15625,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 0.7893972163370998,
+              "blue": 1,
+              "orange": 31
+            },
+            {
+              "step": 10,
+              "cost": 0.7874131944444445,
+              "blue": 0,
+              "orange": 31
+            },
+            {
+              "step": 25,
+              "cost": 0.7874131944444445,
+              "blue": 0,
+              "orange": 31
+            },
+            {
+              "step": 50,
+              "cost": 0.7962548552259887,
+              "blue": 1,
+              "orange": 30
+            },
+            {
+              "step": 100,
+              "cost": 0.7893972163370998,
+              "blue": 1,
+              "orange": 31
+            },
+            {
+              "step": 200,
+              "cost": 0.7962548552259887,
+              "blue": 1,
+              "orange": 30
+            },
+            {
+              "step": 600,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            }
+          ]
+        },
+        "reset": {
+          "early": 0.7830625,
+          "total": 0.7847604166666666,
+          "saving": -0.0071874999999999994,
+          "wins": 1,
+          "ties": 27,
+          "losses": 4,
+          "stable": 32,
+          "mean_probes": 332.125,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 10,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 25,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 50,
+              "cost": 0.7874131944444445,
+              "blue": 0,
+              "orange": 31
+            },
+            {
+              "step": 100,
+              "cost": 0.7825395774482109,
+              "blue": 1,
+              "orange": 32
+            },
+            {
+              "step": 200,
+              "cost": 0.7874131944444445,
+              "blue": 0,
+              "orange": 31
+            },
+            {
+              "step": 600,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            }
+          ]
+        },
+        "flip": {
+          "early": 0.78528125,
+          "total": 0.7951406249999999,
+          "saving": -0.00496875,
+          "wins": 1,
+          "ties": 27,
+          "losses": 4,
+          "stable": 32,
+          "mean_probes": 326.53125,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 0.7825395774482109,
+              "blue": 1,
+              "orange": 32
+            },
+            {
+              "step": 10,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 25,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 50,
+              "cost": 0.7893972163370998,
+              "blue": 1,
+              "orange": 31
+            },
+            {
+              "step": 100,
+              "cost": 0.7893972163370998,
+              "blue": 1,
+              "orange": 31
+            },
+            {
+              "step": 200,
+              "cost": 0.7962548552259887,
+              "blue": 1,
+              "orange": 30
+            },
+            {
+              "step": 600,
+              "cost": 0.7874131944444445,
+              "blue": 0,
+              "orange": 31
+            }
+          ]
+        },
+        "cold": {
+          "early": 0.83440625,
+          "total": 0.7918125,
+          "saving": 0.04415625,
+          "wins": 27,
+          "ties": 2,
+          "losses": 3,
+          "stable": 32,
+          "mean_probes": 323.625,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 1.0,
+              "blue": 0,
+              "orange": 0
+            },
+            {
+              "step": 10,
+              "cost": 0.9196923552259887,
+              "blue": 1,
+              "orange": 12
+            },
+            {
+              "step": 25,
+              "cost": 0.8648312441148776,
+              "blue": 1,
+              "orange": 20
+            },
+            {
+              "step": 50,
+              "cost": 0.81484375,
+              "blue": 0,
+              "orange": 27
+            },
+            {
+              "step": 100,
+              "cost": 0.7893972163370998,
+              "blue": 1,
+              "orange": 31
+            },
+            {
+              "step": 200,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 600,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            }
+          ]
+        }
+      },
+      "triggers": [
+        null,
+        230,
+        null,
+        409,
+        null,
+        null,
+        null,
+        289,
+        null,
+        null,
+        254,
+        null,
+        342,
+        null,
+        null,
+        49,
+        472,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        190,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "fired": 8,
+      "by100": 1
+    },
+    "new": {
+      "methods": {
+        "plain": {
+          "early": 0.69346875,
+          "total": 0.585640625,
+          "saving": 0.0219375,
+          "wins": 13,
+          "ties": 16,
+          "losses": 3,
+          "stable": 32,
+          "mean_probes": 562.53125,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 10,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 25,
+              "cost": 0.7668402777777777,
+              "blue": 2,
+              "orange": 32
+            },
+            {
+              "step": 50,
+              "cost": 0.7325520833333333,
+              "blue": 7,
+              "orange": 32
+            },
+            {
+              "step": 100,
+              "cost": 0.6434027777777778,
+              "blue": 20,
+              "orange": 32
+            },
+            {
+              "step": 200,
+              "cost": 0.56796875,
+              "blue": 31,
+              "orange": 32
+            },
+            {
+              "step": 600,
+              "cost": 0.5611111111111111,
+              "blue": 32,
+              "orange": 32
+            }
+          ]
+        },
+        "archive": {
+          "early": 0.67153125,
+          "total": 0.5853437499999999,
+          "saving": 0.0,
+          "wins": 0,
+          "ties": 32,
+          "losses": 0,
+          "stable": 32,
+          "mean_probes": 562.5625,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 0.7805555555555556,
+              "blue": 1,
+              "orange": 31
+            },
+            {
+              "step": 10,
+              "cost": 0.7668402777777777,
+              "blue": 3,
+              "orange": 31
+            },
+            {
+              "step": 25,
+              "cost": 0.753125,
+              "blue": 5,
+              "orange": 31
+            },
+            {
+              "step": 50,
+              "cost": 0.6776909722222222,
+              "blue": 16,
+              "orange": 31
+            },
+            {
+              "step": 100,
+              "cost": 0.6159722222222223,
+              "blue": 26,
+              "orange": 30
+            },
+            {
+              "step": 200,
+              "cost": 0.5885416666666666,
+              "blue": 32,
+              "orange": 28
+            },
+            {
+              "step": 600,
+              "cost": 0.5611111111111111,
+              "blue": 32,
+              "orange": 32
+            }
+          ]
+        },
+        "reset": {
+          "early": 0.6849375,
+          "total": 0.585703125,
+          "saving": 0.01340625,
+          "wins": 11,
+          "ties": 19,
+          "losses": 2,
+          "stable": 32,
+          "mean_probes": 562.65625,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 10,
+              "cost": 0.7805555555555556,
+              "blue": 0,
+              "orange": 32
+            },
+            {
+              "step": 25,
+              "cost": 0.7599826388888888,
+              "blue": 3,
+              "orange": 32
+            },
+            {
+              "step": 50,
+              "cost": 0.6982638888888889,
+              "blue": 12,
+              "orange": 32
+            },
+            {
+              "step": 100,
+              "cost": 0.6296875,
+              "blue": 23,
+              "orange": 31
+            },
+            {
+              "step": 200,
+              "cost": 0.5816840277777778,
+              "blue": 30,
+              "orange": 31
+            },
+            {
+              "step": 600,
+              "cost": 0.5611111111111111,
+              "blue": 32,
+              "orange": 32
+            }
+          ]
+        },
+        "flip": {
+          "early": 0.6720625,
+          "total": 0.5787760416666666,
+          "saving": 0.00053125,
+          "wins": 4,
+          "ties": 26,
+          "losses": 2,
+          "stable": 32,
+          "mean_probes": 572.03125,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 0.7736979166666667,
+              "blue": 1,
+              "orange": 32
+            },
+            {
+              "step": 10,
+              "cost": 0.7668402777777777,
+              "blue": 2,
+              "orange": 32
+            },
+            {
+              "step": 25,
+              "cost": 0.753125,
+              "blue": 4,
+              "orange": 32
+            },
+            {
+              "step": 50,
+              "cost": 0.6776909722222222,
+              "blue": 15,
+              "orange": 32
+            },
+            {
+              "step": 100,
+              "cost": 0.6159722222222223,
+              "blue": 25,
+              "orange": 31
+            },
+            {
+              "step": 200,
+              "cost": 0.56796875,
+              "blue": 32,
+              "orange": 31
+            },
+            {
+              "step": 600,
+              "cost": 0.5611111111111111,
+              "blue": 32,
+              "orange": 32
+            }
+          ]
+        },
+        "cold": {
+          "early": 0.6595625,
+          "total": 0.575578125,
+          "saving": -0.01196875,
+          "wins": 16,
+          "ties": 0,
+          "losses": 16,
+          "stable": 32,
+          "mean_probes": 577.40625,
+          "curve": [
+            {
+              "step": 0,
+              "cost": 1.0,
+              "blue": 0,
+              "orange": 0
+            },
+            {
+              "step": 10,
+              "cost": 0.8559895833333333,
+              "blue": 8,
+              "orange": 13
+            },
+            {
+              "step": 25,
+              "cost": 0.7325520833333333,
+              "blue": 18,
+              "orange": 21
+            },
+            {
+              "step": 50,
+              "cost": 0.6228298611111112,
+              "blue": 29,
+              "orange": 26
+            },
+            {
+              "step": 100,
+              "cost": 0.56796875,
+              "blue": 32,
+              "orange": 31
+            },
+            {
+              "step": 200,
+              "cost": 0.5611111111111111,
+              "blue": 32,
+              "orange": 32
+            },
+            {
+              "step": 600,
+              "cost": 0.5611111111111111,
+              "blue": 32,
+              "orange": 32
+            }
+          ]
+        }
+      },
+      "triggers": [
+        null,
+        null,
+        null,
+        504,
+        null,
+        null,
+        null,
+        391,
+        null,
+        null,
+        52,
+        null,
+        344,
+        null,
+        null,
+        184,
+        126,
+        null,
+        179,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        352,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "fired": 8,
+      "by100": 1
+    }
+  },
+  "advantage": true
+}
